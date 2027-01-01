@@ -40,6 +40,30 @@
       "created_at": "2027-01-01T00:04:21.377Z",
       "sender": "ios",
       "is_cancelled": false
+    },
+    {
+      "id": "98964b31-114c-4dc9-a9e2-3abc18f931dd",
+      "role": "agent",
+      "content": "تم حفظ كامل منظومة `/qr` واللوحات المعدنية الخاصة بـ **مصنع ميسر المقرن للأثاث والديكور** داخل المستودع، والتحقق من سلامة جميع الملفات والأكواد:\n\n### الملفات المُنشأة والمُحدَّثة\n- **الدليل المرجعي والفهرس:**\n  - [ALMUQRIN_QR_MASTER_RUNBOOK.md](https://github.com/mysseralmugren-web/my-project/blob/main/ALMUQRIN_QR_MASTER_RUNBOOK.md)\n  - [README.md](https://github.com/mysseralmugren-web/my-project/blob/main/README.md)\n- **قاعدة البيانات (`db/`):**\n  - [01_schema_qr_warranty.sql](https://github.com/mysseralmugren-web/my-project/blob/main/db/01_schema_qr_warranty.sql)\n  - [02_views_and_archive.sql](https://github.com/mysseralmugren-web/my-project/blob/main/db/02_views_and_archive.sql)\n  - [03_approval_audit.sql](https://github.com/mysseralmugren-web/my-project/blob/main/db/03_approval_audit.sql)\n  - [04_grants_n8n_worker.sql](https://github.com/mysseralmugren-web/my-project/blob/main/db/04_grants_n8n_worker.sql)\n- **بوابة Cloudflare Worker (`worker/`):**\n  - [wrangler.toml](https://github.com/mysseralmugren-web/my-project/blob/main/worker/wrangler.toml)\n  - [worker.js](https://github.com/mysseralmugren-web/my-project/blob/main/worker/src/worker.js)\n- **مسارات n8n القابلة للاستيراد (`n8n/`):**\n  - [README.md](https://github.com/mysseralmugren-web/my-project/blob/main/n8n/README.md) (قائمة المتغيرات وبيانات الاعتماد المطلوبة بعد الاستيراد)\n  - [qr_warranty_intake.json](https://github.com/mysseralmugren-web/my-project/blob/main/n8n/qr_warranty_intake.json)\n  - [qr_lookup.json](https://github.com/mysseralmugren-web/my-project/blob/main/n8n/qr_lookup.json)\n  - [qr_pending.json](https://github.com/mysseralmugren-web/my-project/blob/main/n8n/qr_pending.json)\n  - [qr_approve_notify.json](https://github.com/mysseralmugren-web/my-project/blob/main/n8n/qr_approve_notify.json) (تم دمج تحديث `whatsapp_notified_at` مع إدراج سجل التدقيق في استعلام CTE واحد ذرّي)\n  - [qr_expiry_alert.json](https://github.com/mysseralmugren-web/my-project/blob/main/n8n/qr_expiry_alert.json)\n  - [qr_weekly_archive.json](https://github.com/mysseralmugren-web/my-project/blob/main/n8n/qr_weekly_archive.json)\n- **الواجهات المستقلة بدون اعتماديات خارجية (`web/`):**\n  - [index.html](https://github.com/mysseralmugren-web/my-project/blob/main/web/index.html) — المركز الرقمي الموحّد، بيانات المصنع الرسمية مع الرقم الموحّد `7052998890`، البحث بـ `?sn=` / `?cert=` / `?inv=` والروابط الديناميكية، نموذج طلب الضمان وتوليد السيريال `AMQ-YY-CAT-INV-UNIT-CHK` وتطبيع الجوال إلى `9665XXXXXXXX`، شهادة الضمان وطباعة A4 (`#certPrintSignoff`)، والتواصل عبر واتساب `050 222 7034`، ودليل العناية.\n  - [approve.html](https://github.com/mysseralmugren-web/my-project/blob/main/web/approve.html) — لوحة اعتماد طلبات `PENDING_APPROVAL` (فردياً أو جماعياً) مع حفظ رمز الإدارة في `sessionStorage` فقط.\n- **اللوحة المعدنية (`tools/`):**\n  - [amq_plate_ready_for_qr.svg](https://github.com/mysseralmugren-web/my-project/blob/main/tools/amq_plate_ready_for_qr.svg)\n  - [generate_hub_plate.py](https://github.com/mysseralmugren-web/my-project/blob/main/tools/generate_hub_plate.py)\n\n### ما تم التحقق منه\n- `node --input-type=module --check` لملف [worker.js](https://github.com/mysseralmugren-web/my-project/blob/main/worker/src/worker.js): **سليم**.\n- صحة بنية JSON و`jsCode` لجميع ملفات `n8n/*.json`: **سليمة**.\n- فحص JavaScript المضمّن في [index.html](https://github.com/mysseralmugren-web/my-project/blob/main/web/index.html) و[approve.html](https://github.com/mysseralmugren-web/my-project/blob/main/web/approve.html): **سليم**.\n- اختبار منطق توليد السيريال (`AMQ-26-MJ-1042-01-9A` و`AMQ-26-MJ-1042-02-8N`) وتطبيع الجوال السعودي إلى `966502227034` بمختلف الصيغ (بما فيها الأرقام العربية) وحساب تاريخ الانتهاء (`2028-01-15`): **ناجح**. كما تم توحيد السجل التجريبي الثاني في [index.html](https://github.com/mysseralmugren-web/my-project/blob/main/web/index.html#L909) مع نتيجة `buildSerial` (`AMQ-26-MJ-1042-02-8N`).\n- فحص XML لقالب [amq_plate_ready_for_qr.svg](https://github.com/mysseralmugren-web/my-project/blob/main/tools/amq_plate_ready_for_qr.svg) ومطابقة علامات الاستبدال وترجمة [generate_hub_plate.py](https://github.com/mysseralmugren-web/my-project/blob/main/tools/generate_hub_plate.py): **سليم**.\n\n### ملاحظة\n- مكتبة `qrcode` غير مثبّتة في هذه البيئة، لذلك لم يُولَّد ملف `amq_plate_hub_final.svg` هنا التزاماً بعدم رسم QR يدوي غير متحقق منه. شغّل `pip install qrcode && python3 tools/generate_hub_plate.py` محلياً واختبر مسح العيّنة بكاميرات iOS وAndroid بعد الحفر قبل اعتماد الكمية.\n- تم حفظ كل شيء في المستودع وسيُرفع تلقائياً. عند توفر السجل التجاري أو الرقم الضريبي أو الترخيص الصناعي، يمكنك إضافتها في `CONFIG.factory` داخل [index.html](https://github.com/mysseralmugren-web/my-project/blob/main/web/index.html) لتظهر تلقائياً في بطاقة المصنع والشهادة المطبوعة.",
+      "status": "completed",
+      "model": "gemini-helium-high",
+      "client_type": "gemini-bridge",
+      "parent_message_id": "80a1c914-5080-40f8-9023-deb8e9443ca1",
+      "created_at": "2027-01-01T00:06:49.328Z",
+      "sender": "macOS",
+      "is_cancelled": false
+    },
+    {
+      "id": "c693c095-e8c8-488b-b301-b398c5be1e4e",
+      "role": "user",
+      "content": "7052998890 سجل تجاري",
+      "status": "pending",
+      "model": "gemini-helium-high",
+      "client_type": "gemini-bridge",
+      "parent_message_id": null,
+      "created_at": "2027-01-01T00:07:47.207Z",
+      "sender": "ios",
+      "is_cancelled": false
     }
   ]
 }
