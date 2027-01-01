@@ -1,0 +1,39 @@
+{
+  "name": "AMQ QR - 06 Weekly Archive (Sun 03:00)",
+  "nodes": [
+    {
+      "parameters": {
+        "rule": {
+          "interval": [{ "field": "cronExpression", "expression": "0 3 * * 0" }]
+        }
+      },
+      "id": "archive-cron",
+      "name": "Sunday 03:00",
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1.2,
+      "position": [220, 300]
+    },
+    {
+      "parameters": {
+        "operation": "executeQuery",
+        "query": "SELECT archive_old_qr_scan_logs(180, 5000) AS moved_rows;"
+      },
+      "id": "archive-exec",
+      "name": "Run Archive Function",
+      "type": "n8n-nodes-base.postgres",
+      "typeVersion": 2.5,
+      "position": [480, 300],
+      "credentials": {
+        "postgres": {
+          "id": "REPLACE_WITH_CREDENTIAL_ID",
+          "name": "almuqrin_postgres_n8n_qr_worker"
+        }
+      }
+    }
+  ],
+  "connections": {
+    "Sunday 03:00": { "main": [[{ "node": "Run Archive Function", "type": "main", "index": 0 }]] }
+  },
+  "active": false,
+  "settings": { "executionOrder": "v1" }
+}

@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="120mm" height="80mm" viewBox="0 0 120 80">
+  <g id="LAYER_CUT_DRILL" fill="none" stroke="#FF0000" stroke-width="0.2">
+    <rect x="0.2" y="0.2" width="119.6" height="79.6" rx="4" ry="4" />
+    <circle cx="6" cy="6" r="1.6" />
+    <circle cx="114" cy="6" r="1.6" />
+    <circle cx="6" cy="74" r="1.6" />
+    <circle cx="114" cy="74" r="1.6" />
+  </g>
+  <rect x="0.2" y="0.2" width="119.6" height="79.6" rx="4" ry="4" fill="#121417" />
+  <g id="LAYER_FIBER_ENGRAVE">
+    <rect x="2.8" y="2.8" width="114.4" height="74.4" rx="3" ry="3" fill="none" stroke="#E5E7EB" stroke-width="0.3" />
+    <rect x="10" y="16" width="42" height="42" rx="1.5" fill="#FFFFFF" />
+    <g id="QR_INSERT_ZONE" transform="translate(13, 19)">
+      <rect x="0" y="0" width="36" height="36" fill="none" stroke="#121417" stroke-width="0.35" stroke-dasharray="1.2 1.2" />
+    </g>
+    <text x="31" y="63.5" text-anchor="middle" font-family="Tahoma, Arial, sans-serif" font-size="2.7" font-weight="bold" fill="#E5E7EB">امسح للضمان والتواصل</text>
+    <text x="31" y="67.5" text-anchor="middle" font-family="Arial, sans-serif" font-size="2.1" fill="#9CA3AF">SCAN FOR WARRANTY &amp; CONTACT</text>
+    <text x="109" y="19.5" text-anchor="end" font-family="Tahoma, Arial, sans-serif" font-size="4.6" font-weight="bold" fill="#FFFFFF">مصنع ميسر المقرن للأثاث والديكور</text>
+    <text x="109" y="24.5" text-anchor="end" font-family="Arial, sans-serif" font-size="2.25" letter-spacing="0.35" fill="#D1D5DB">MYSSER ALMUQRIN FURNITURE FACTORY</text>
+    <line x1="57" y1="27.8" x2="109" y2="27.8" stroke="#E5E7EB" stroke-width="0.35" />
+    <text x="109" y="34.5" text-anchor="end" font-family="Tahoma, Arial, sans-serif" font-size="2.7" fill="#9CA3AF">الرقم التسلسلي (Serial No.)</text>
+    <text id="SERIAL_TEXT" x="109" y="40.2" text-anchor="end" font-family="Consolas, monospace" font-size="3.45" font-weight="bold" fill="#FFFFFF">AMQ-26-MJ-1042-01-9A</text>
+    <text x="109" y="48.8" text-anchor="end" font-family="Tahoma, Arial, sans-serif" font-size="2.65" fill="#E5E7EB">الرياض – حي السلي – شارع طريب</text>
+    <text x="109" y="53.8" text-anchor="end" font-family="Tahoma, Arial, sans-serif" font-size="2.65" fill="#E5E7EB">واتساب: 050 222 7034</text>
+    <text x="109" y="58.8" text-anchor="end" font-family="Tahoma, Arial, sans-serif" font-size="2.45" fill="#9CA3AF">الرقم الموحّد: 7052998890</text>
+    <text x="109" y="67.2" text-anchor="end" font-family="Arial, sans-serif" font-size="2.55" font-weight="bold" fill="#FFFFFF">mysseralmuqrinfactory.sa/qr</text>
+  </g>
+</svg>

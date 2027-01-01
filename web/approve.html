@@ -1,0 +1,377 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>لوحة اعتماد شهادات الضمان | مصنع ميسر المقرن</title>
+  <style>
+    :root {
+      --bg: #0f1114;
+      --surface: #171a1f;
+      --surface-2: #1f232a;
+      --line: rgba(255, 255, 255, 0.1);
+      --gold: #c5a059;
+      --text: #f3f4f6;
+      --muted: #a1a7b3;
+      --green: #16a34a;
+      --amber: #d97706;
+      --red: #dc2626;
+      --font: "IBM Plex Sans Arabic", "Tajawal", "Segoe UI", Tahoma, Arial, sans-serif;
+      --mono: ui-monospace, Consolas, monospace;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: var(--font);
+      background: var(--bg);
+      color: var(--text);
+      padding: 20px 14px 48px;
+      line-height: 1.55;
+    }
+    .container { max-width: 1120px; margin: 0 auto; }
+    header {
+      background: var(--surface);
+      border: 1px solid rgba(197, 160, 89, 0.35);
+      border-radius: 18px;
+      padding: 18px 20px;
+      margin-bottom: 16px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+    h1 { font-size: 1.25rem; font-weight: 800; }
+    .sub { font-size: 0.82rem; color: var(--muted); }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      padding: 16px;
+      margin-bottom: 14px;
+    }
+    .row { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; }
+    .input {
+      flex: 1 1 260px;
+      background: #0d0f12;
+      border: 1px solid var(--line);
+      color: #fff;
+      padding: 10px 12px;
+      border-radius: 10px;
+      font-family: var(--font);
+      font-size: 0.9rem;
+      outline: none;
+    }
+    .input:focus { border-color: var(--gold); }
+    .mono { font-family: var(--mono); direction: ltr; unicode-bidi: embed; }
+    .btn {
+      border: 1px solid var(--line);
+      background: var(--surface-2);
+      color: var(--text);
+      padding: 10px 14px;
+      border-radius: 10px;
+      font-family: var(--font);
+      font-size: 0.86rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .btn:hover { border-color: var(--gold); }
+    .btn:disabled { opacity: 0.55; cursor: not-allowed; }
+    .btn-gold { background: linear-gradient(135deg, #d4b16a, #b0883e); border-color: #d4b16a; color: #111317; }
+    .btn-green { background: var(--green); border-color: var(--green); color: #fff; }
+    .btn-sm { padding: 6px 10px; font-size: 0.78rem; }
+
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+    .stat {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 12px 14px;
+    }
+    .stat span { display: block; font-size: 0.75rem; color: var(--muted); }
+    .stat strong { font-size: 1.3rem; font-family: var(--mono); color: #fff; }
+
+    .notice {
+      padding: 10px 12px;
+      border-radius: 10px;
+      font-size: 0.84rem;
+      margin-top: 10px;
+      display: none;
+    }
+    .notice.ok { display: block; background: rgba(22, 163, 74, 0.14); border: 1px solid rgba(22, 163, 74, 0.4); color: #bbf7d0; }
+    .notice.err { display: block; background: rgba(220, 38, 38, 0.14); border: 1px solid rgba(220, 38, 38, 0.4); color: #fecaca; }
+    .notice.info { display: block; background: rgba(197, 160, 89, 0.12); border: 1px solid rgba(197, 160, 89, 0.35); color: #f3dfad; }
+
+    .table-wrap { overflow-x: auto; }
+    table { width: 100%; border-collapse: collapse; font-size: 0.84rem; min-width: 820px; }
+    th, td { padding: 10px 8px; border-bottom: 1px solid var(--line); text-align: right; vertical-align: middle; }
+    th { color: var(--muted); font-weight: 700; font-size: 0.78rem; }
+    .badge {
+      display: inline-block;
+      padding: 3px 8px;
+      border-radius: 999px;
+      font-size: 0.74rem;
+      font-weight: 700;
+    }
+    .b-pending { background: rgba(217, 119, 6, 0.18); color: #fde68a; }
+    .b-ok { background: rgba(22, 163, 74, 0.18); color: #bbf7d0; }
+    .b-err { background: rgba(220, 38, 38, 0.18); color: #fecaca; }
+    .empty { text-align: center; color: var(--muted); padding: 28px 10px; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div>
+        <h1>لوحة اعتماد شهادات الضمان — مصنع ميسر المقرن</h1>
+        <div class="sub">مراجعة طلبات <span class="mono">PENDING_APPROVAL</span> واعتمادها فردياً أو جماعياً مع إشعار واتساب</div>
+      </div>
+      <div class="row">
+        <a class="btn btn-sm" href="index.html">فتح مركز /qr</a>
+      </div>
+    </header>
+
+    <section class="card">
+      <div class="row">
+        <input id="adminToken" class="input mono" type="password" placeholder="أدخل ALMUQRIN_ADMIN_TOKEN (يُحفظ في الجلسة فقط)" autocomplete="off" />
+        <button id="btnLoad" class="btn btn-gold" type="button">جلب الطلبات المعلّقة</button>
+        <button id="btnClearToken" class="btn" type="button">مسح الرمز</button>
+      </div>
+      <div id="statusNotice" class="notice"></div>
+    </section>
+
+    <section class="stats">
+      <div class="stat"><span>المعلّقة</span><strong id="stPending">0</strong></div>
+      <div class="stat"><span>المحددة</span><strong id="stSelected">0</strong></div>
+      <div class="stat"><span>تم اعتمادها الآن</span><strong id="stApproved">0</strong></div>
+      <div class="stat"><span>أخطاء</span><strong id="stFailed">0</strong></div>
+    </section>
+
+    <section class="card">
+      <div class="row" style="margin-bottom:12px;">
+        <input id="filterInput" class="input" type="text" placeholder="تصفية بالسيريال أو الفاتورة أو اسم العميل أو الجوال..." />
+        <button id="btnApproveSelected" class="btn btn-green" type="button" disabled>اعتماد المحدد (0)</button>
+      </div>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th style="width:36px;"><input id="checkAll" type="checkbox" aria-label="تحديد الكل" /></th>
+              <th>السيريال نمبر</th>
+              <th>الفاتورة</th>
+              <th>العميل</th>
+              <th>المنتج</th>
+              <th>الجوال</th>
+              <th>الانتهاء</th>
+              <th>الحالة</th>
+              <th>إجراء</th>
+            </tr>
+          </thead>
+          <tbody id="rowsBody">
+            <tr><td colspan="9" class="empty">أدخل رمز الإدارة واضغط «جلب الطلبات المعلّقة».</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+  </div>
+
+  <script>
+    const API = {
+      pendingUrl: "/api/qr/pending",
+      approveUrl: "/api/qr/approve"
+    };
+    const TOKEN_KEY = "amq_admin_bearer_token";
+    const $ = (id) => document.getElementById(id);
+
+    let items = [];
+    let selected = new Set();
+    let rowStatus = new Map();
+    let approvedCount = 0;
+    let failedCount = 0;
+
+    function escapeHtml(val) {
+      return String(val ?? "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#39;");
+    }
+
+    function setNotice(kind, text) {
+      const el = $("statusNotice");
+      el.className = `notice ${kind}`;
+      el.textContent = text;
+    }
+
+    function getToken() {
+      return $("adminToken").value.trim();
+    }
+
+    function updateStats() {
+      $("stPending").textContent = String(items.length);
+      $("stSelected").textContent = String(selected.size);
+      $("stApproved").textContent = String(approvedCount);
+      $("stFailed").textContent = String(failedCount);
+      $("btnApproveSelected").textContent = `اعتماد المحدد (${selected.size})`;
+      $("btnApproveSelected").disabled = selected.size === 0;
+    }
+
+    function filteredItems() {
+      const q = $("filterInput").value.trim().toLowerCase();
+      if (!q) return items;
+      return items.filter((it) =>
+        [it.serial_number, it.invoice_number, it.client_name, it.item_name, it.client_phone_e164]
+          .some((v) => String(v || "").toLowerCase().includes(q))
+      );
+    }
+
+    function renderRows() {
+      const list = filteredItems();
+      const body = $("rowsBody");
+      if (list.length === 0) {
+        body.innerHTML = `<tr><td colspan="9" class="empty">لا توجد طلبات معلّقة مطابقة.</td></tr>`;
+        $("checkAll").checked = false;
+        updateStats();
+        return;
+      }
+
+      body.innerHTML = list.map((it) => {
+        const sn = it.serial_number;
+        const st = rowStatus.get(sn) || { cls: "b-pending", text: "بانتظار الاعتماد", done: false };
+        return `
+          <tr>
+            <td><input type="checkbox" class="row-check" data-sn="${escapeHtml(sn)}" ${selected.has(sn) ? "checked" : ""} ${st.done ? "disabled" : ""} /></td>
+            <td class="mono">${escapeHtml(sn)}</td>
+            <td class="mono">${escapeHtml(it.invoice_number)}</td>
+            <td>${escapeHtml(it.client_name)}</td>
+            <td>${escapeHtml(it.item_name)}</td>
+            <td class="mono">${escapeHtml(it.client_phone_e164 || "—")}</td>
+            <td class="mono">${escapeHtml(it.warranty_expires || "—")}</td>
+            <td><span class="badge ${st.cls}">${escapeHtml(st.text)}</span></td>
+            <td><button type="button" class="btn btn-green btn-sm row-approve" data-sn="${escapeHtml(sn)}" ${st.done ? "disabled" : ""}>اعتماد</button></td>
+          </tr>
+        `;
+      }).join("");
+
+      body.querySelectorAll(".row-check").forEach((cb) => {
+        cb.addEventListener("change", () => {
+          if (cb.checked) selected.add(cb.dataset.sn);
+          else selected.delete(cb.dataset.sn);
+          updateStats();
+        });
+      });
+      body.querySelectorAll(".row-approve").forEach((btn) => {
+        btn.addEventListener("click", () => approveOne(btn.dataset.sn));
+      });
+
+      const selectable = list.filter((it) => !(rowStatus.get(it.serial_number)?.done));
+      $("checkAll").checked = selectable.length > 0 && selectable.every((it) => selected.has(it.serial_number));
+      updateStats();
+    }
+
+    async function loadPending() {
+      const token = getToken();
+      if (!token) {
+        setNotice("err", "الرجاء إدخال رمز الإدارة أولاً.");
+        return;
+      }
+      sessionStorage.setItem(TOKEN_KEY, token);
+      $("btnLoad").disabled = true;
+      setNotice("info", "جاري تحميل الطلبات المعلّقة من الخادم...");
+
+      try {
+        const res = await fetch(API.pendingUrl, {
+          headers: { Authorization: `Bearer ${token}`, Accept: "application/json" }
+        });
+        if (res.status === 401) throw new Error("رمز الإدارة غير صحيح (401).");
+        if (!res.ok) throw new Error(`خطأ من الخادم (${res.status}).`);
+        const data = await res.json();
+        items = Array.isArray(data.items) ? data.items : [];
+        selected.clear();
+        rowStatus.clear();
+        setNotice("ok", `تم تحميل ${items.length} طلب/طلبات معلّقة.`);
+        renderRows();
+      } catch (err) {
+        setNotice("err", err.message || "تعذّر جلب الطلبات المعلّقة.");
+      } finally {
+        $("btnLoad").disabled = false;
+      }
+    }
+
+    async function approveOne(sn) {
+      const token = getToken();
+      if (!token) {
+        setNotice("err", "رمز الإدارة مطلوب.");
+        return;
+      }
+      rowStatus.set(sn, { cls: "b-pending", text: "جاري الاعتماد...", done: false });
+      renderRows();
+
+      try {
+        const res = await fetch(API.approveUrl, {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json",
+            Authorization: `Bearer ${token}`,
+            "Idempotency-Key": `approve-${sn}`
+          },
+          body: JSON.stringify({ serial_number: sn, actor_label: "ADMIN_PORTAL" })
+        });
+        const data = await res.json().catch(() => ({}));
+        if (!res.ok || !data.ok) throw new Error(data.error || `HTTP_${res.status}`);
+
+        selected.delete(sn);
+        approvedCount += 1;
+        const label = data.already_active
+          ? "مفعّل مسبقاً"
+          : (data.whatsapp_sent ? "معتمد + واتساب ✓" : "معتمد ✓");
+        rowStatus.set(sn, { cls: "b-ok", text: label, done: true });
+      } catch (err) {
+        failedCount += 1;
+        rowStatus.set(sn, { cls: "b-err", text: `فشل: ${err.message}`, done: false });
+      }
+      renderRows();
+    }
+
+    async function approveBulk() {
+      const list = Array.from(selected);
+      if (!list.length) return;
+      $("btnApproveSelected").disabled = true;
+      setNotice("info", `جاري اعتماد ${list.length} شهادة...`);
+      for (const sn of list) {
+        await approveOne(sn);
+      }
+      setNotice("ok", `انتهت عملية الاعتماد الجماعي لـ ${list.length} شهادة.`);
+      updateStats();
+    }
+
+    $("btnLoad").addEventListener("click", loadPending);
+    $("btnClearToken").addEventListener("click", () => {
+      sessionStorage.removeItem(TOKEN_KEY);
+      $("adminToken").value = "";
+      items = [];
+      selected.clear();
+      rowStatus.clear();
+      renderRows();
+      setNotice("info", "تم مسح رمز الإدارة من الجلسة.");
+    });
+    $("filterInput").addEventListener("input", renderRows);
+    $("checkAll").addEventListener("change", () => {
+      const list = filteredItems().filter((it) => !(rowStatus.get(it.serial_number)?.done));
+      if ($("checkAll").checked) list.forEach((it) => selected.add(it.serial_number));
+      else list.forEach((it) => selected.delete(it.serial_number));
+      renderRows();
+    });
+    $("btnApproveSelected").addEventListener("click", approveBulk);
+
+    const saved = sessionStorage.getItem(TOKEN_KEY);
+    if (saved) $("adminToken").value = saved;
+  </script>
+</body>
+</html>

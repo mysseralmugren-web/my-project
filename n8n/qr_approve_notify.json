@@ -1,0 +1,153 @@
+{
+  "name": "AMQ QR - 04 Approve & Notify",
+  "nodes": [
+    {
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "qr-warranty-approve",
+        "responseMode": "responseNode",
+        "options": {
+          "rawBody": true
+        }
+      },
+      "id": "approve-webhook",
+      "name": "Webhook Approve",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2,
+      "position": [220, 300]
+    },
+    {
+      "parameters": {
+        "jsCode": "const crypto = require('crypto');\nconst item = $input.first();\nconst headers = item.json.headers || {};\nconst sig = String(headers['x-signature-hmac-sha256'] || '').trim().toLowerCase();\nconst ts = String(headers['x-timestamp'] || '').trim();\nconst secret = String($env.ALMUQRIN_HMAC_SECRET || '').trim();\nif (!secret || !sig || !ts) {\n  return [{ json: { ok: false, statusCode: 401, error: 'MISSING_SIGNATURE' } }];\n}\nconst rawBody = item.binary?.data ? Buffer.from(item.binary.data.data, 'base64').toString('utf8') : JSON.stringify(item.json.body || {});\nconst expected = crypto.createHmac('sha256', secret).update(`${ts}.${rawBody}`).digest('hex');\nif (sig.length !== expected.length || !crypto.timingSafeEqual(Buffer.from(sig), Buffer.from(expected))) {\n  return [{ json: { ok: false, statusCode: 401, error: 'INVALID_SIGNATURE' } }];\n}\nconst body = item.json.body || JSON.parse(rawBody || '{}');\nconst serial = String(body.serial_number || '').trim().toUpperCase();\nif (!serial) return [{ json: { ok: false, statusCode: 400, error: 'SERIAL_REQUIRED' } }];\nconst ip = String(headers['cf-connecting-ip'] || 'unknown').split(',')[0].trim();\nreturn [{ json: {\n  ok: true,\n  serial_number: serial,\n  actor_label: String(body.actor_label || 'ADMIN_PORTAL').slice(0, 64),\n  notes: String(body.notes || '').slice(0, 300),\n  idempotency_key: String(headers['idempotency-key'] || '').slice(0, 128),\n  request_ip_hash: crypto.createHash('sha256').update(ip).digest('hex').slice(0, 24)\n} }];"
+      },
+      "id": "approve-verify",
+      "name": "Verify HMAC",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [440, 300]
+    },
+    {
+      "parameters": {
+        "operation": "executeQuery",
+        "query": "WITH prev AS (\n  SELECT id, serial_number, status, client_phone_e164, whatsapp_notified_at\n  FROM warranty_units\n  WHERE serial_number = $1\n),\nupdated AS (\n  UPDATE warranty_units u\n  SET status = 'ACTIVE', approved_at = NOW()\n  FROM prev\n  WHERE u.id = prev.id\n    AND u.status IS DISTINCT FROM 'ACTIVE'\n    AND u.whatsapp_notified_at IS NULL\n  RETURNING u.id, u.serial_number, u.certificate_no, u.item_name, u.warranty_expires, u.client_phone_e164\n)\nSELECT\n  p.id AS unit_id,\n  p.serial_number,\n  p.status AS previous_status,\n  CASE WHEN u.id IS NOT NULL THEN 'ACTIVE' ELSE p.status END AS new_status,\n  (p.status = 'ACTIVE') AS already_active,\n  COALESCE(u.client_phone_e164, p.client_phone_e164) AS recipient_phone,\n  u.certificate_no,\n  u.item_name,\n  u.warranty_expires,\n  (u.id IS NOT NULL) AS should_notify\nFROM prev p\nLEFT JOIN updated u ON u.id = p.id;",
+        "options": {
+          "queryReplacement": "={{ [$json.serial_number] }}"
+        }
+      },
+      "id": "approve-update",
+      "name": "Activate Unit (Idempotent)",
+      "type": "n8n-nodes-base.postgres",
+      "typeVersion": 2.5,
+      "position": [680, 300],
+      "credentials": {
+        "postgres": {
+          "id": "REPLACE_WITH_CREDENTIAL_ID",
+          "name": "almuqrin_postgres_n8n_qr_worker"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "boolean": [
+            { "value1": "={{ Boolean($json.should_notify && $json.recipient_phone) }}", "value2": true }
+          ]
+        }
+      },
+      "id": "approve-if-notify",
+      "name": "Should Send WhatsApp?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2,
+      "position": [900, 300]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "={{ $env.EVOLUTION_API_BASE_URL + '/message/sendText/' + $env.EVOLUTION_API_INSTANCE }}",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            { "name": "apikey", "value": "={{ $env.EVOLUTION_API_KEY }}" },
+            { "name": "Content-Type", "value": "application/json" }
+          ]
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ { number: $json.recipient_phone, text: `تم اعتماد شهادة الضمان من مصنع ميسر المقرن للأثاث والديكور\\nالمنتج: ${$json.item_name}\\nالرقم التسلسلي: ${$json.serial_number}\\nرقم الشهادة: ${$json.certificate_no}\\nينتهي الضمان: ${$json.warranty_expires}\\nعرض الشهادة: https://mysseralmuqrinfactory.sa/qr?sn=${encodeURIComponent($json.serial_number)}` } }}"
+      },
+      "id": "approve-whatsapp",
+      "name": "Send WhatsApp (Evolution API)",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [1140, 200]
+    },
+    {
+      "parameters": {
+        "operation": "executeQuery",
+        "query": "WITH upd AS (\n  UPDATE warranty_units\n  SET whatsapp_notified_at = NOW()\n  WHERE serial_number = $1\n  RETURNING id\n)\nINSERT INTO warranty_approval_audit (unit_id, serial_number, previous_status, new_status, already_active, whatsapp_sent, recipient_phone, actor_label, request_ip_hash, idempotency_key, notes)\nVALUES (COALESCE((SELECT id FROM upd), $2::uuid), $1, $3, $4, $5::boolean, true, $6, $7, $8, $9, $10);",
+        "options": {
+          "queryReplacement": "={{ [$('Activate Unit (Idempotent)').item.json.serial_number, $('Activate Unit (Idempotent)').item.json.unit_id, $('Activate Unit (Idempotent)').item.json.previous_status, $('Activate Unit (Idempotent)').item.json.new_status, $('Activate Unit (Idempotent)').item.json.already_active, $('Activate Unit (Idempotent)').item.json.recipient_phone, $('Verify HMAC').item.json.actor_label, $('Verify HMAC').item.json.request_ip_hash, $('Verify HMAC').item.json.idempotency_key, $('Verify HMAC').item.json.notes] }}"
+        }
+      },
+      "id": "approve-audit-sent",
+      "name": "Audit (WhatsApp Sent)",
+      "type": "n8n-nodes-base.postgres",
+      "typeVersion": 2.5,
+      "position": [1360, 200],
+      "credentials": {
+        "postgres": {
+          "id": "REPLACE_WITH_CREDENTIAL_ID",
+          "name": "almuqrin_postgres_n8n_qr_worker"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "operation": "executeQuery",
+        "query": "INSERT INTO warranty_approval_audit (unit_id, serial_number, previous_status, new_status, already_active, whatsapp_sent, recipient_phone, actor_label, request_ip_hash, idempotency_key, notes)\nVALUES ($2::uuid, $1, $3, $4, $5::boolean, false, $6, $7, $8, $9, $10);",
+        "options": {
+          "queryReplacement": "={{ [$('Activate Unit (Idempotent)').item.json.serial_number, $('Activate Unit (Idempotent)').item.json.unit_id, $('Activate Unit (Idempotent)').item.json.previous_status, $('Activate Unit (Idempotent)').item.json.new_status, $('Activate Unit (Idempotent)').item.json.already_active, $('Activate Unit (Idempotent)').item.json.recipient_phone, $('Verify HMAC').item.json.actor_label, $('Verify HMAC').item.json.request_ip_hash, $('Verify HMAC').item.json.idempotency_key, $('Verify HMAC').item.json.notes] }}"
+        }
+      },
+      "id": "approve-audit-skip",
+      "name": "Audit (No WhatsApp)",
+      "type": "n8n-nodes-base.postgres",
+      "typeVersion": 2.5,
+      "position": [1140, 420],
+      "credentials": {
+        "postgres": {
+          "id": "REPLACE_WITH_CREDENTIAL_ID",
+          "name": "almuqrin_postgres_n8n_qr_worker"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "respondWith": "json",
+        "responseBody": "={{ { ok: true, serial_number: $('Activate Unit (Idempotent)').item.json.serial_number, status: $('Activate Unit (Idempotent)').item.json.new_status, already_active: $('Activate Unit (Idempotent)').item.json.already_active, whatsapp_sent: Boolean($('Activate Unit (Idempotent)').item.json.should_notify && $('Activate Unit (Idempotent)').item.json.recipient_phone) } }}",
+        "options": { "responseCode": 200 }
+      },
+      "id": "approve-respond",
+      "name": "Respond 200",
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.1,
+      "position": [1580, 300]
+    }
+  ],
+  "connections": {
+    "Webhook Approve": { "main": [[{ "node": "Verify HMAC", "type": "main", "index": 0 }]] },
+    "Verify HMAC": { "main": [[{ "node": "Activate Unit (Idempotent)", "type": "main", "index": 0 }]] },
+    "Activate Unit (Idempotent)": { "main": [[{ "node": "Should Send WhatsApp?", "type": "main", "index": 0 }]] },
+    "Should Send WhatsApp?": {
+      "main": [
+        [{ "node": "Send WhatsApp (Evolution API)", "type": "main", "index": 0 }],
+        [{ "node": "Audit (No WhatsApp)", "type": "main", "index": 0 }]
+      ]
+    },
+    "Send WhatsApp (Evolution API)": { "main": [[{ "node": "Audit (WhatsApp Sent)", "type": "main", "index": 0 }]] },
+    "Audit (WhatsApp Sent)": { "main": [[{ "node": "Respond 200", "type": "main", "index": 0 }]] },
+    "Audit (No WhatsApp)": { "main": [[{ "node": "Respond 200", "type": "main", "index": 0 }]] }
+  },
+  "active": false,
+  "settings": { "executionOrder": "v1" }
+}

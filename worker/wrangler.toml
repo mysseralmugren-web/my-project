@@ -1,0 +1,15 @@
+name = "almuqrin-qr-worker"
+main = "src/worker.js"
+compatibility_date = "2026-12-01"
+workers_dev = false
+
+routes = [
+  { pattern = "mysseralmuqrinfactory.sa/api/qr/*", zone_name = "mysseralmuqrinfactory.sa" },
+  { pattern = "www.mysseralmuqrinfactory.sa/api/qr/*", zone_name = "mysseralmuqrinfactory.sa" }
+]
+
+[vars]
+N8N_QR_LOOKUP_URL = "https://mysser.app.n8n.cloud/webhook/qr/lookup"
+N8N_QR_ISSUE_URL = "https://mysser.app.n8n.cloud/webhook/qr-warranty-request"
+N8N_QR_PENDING_URL = "https://mysser.app.n8n.cloud/webhook/qr/pending"
+N8N_QR_APPROVE_URL = "https://mysser.app.n8n.cloud/webhook/qr-warranty-approve"

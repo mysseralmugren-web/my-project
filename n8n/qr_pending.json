@@ -1,0 +1,53 @@
+{
+  "name": "AMQ QR - 03 Pending List",
+  "nodes": [
+    {
+      "parameters": {
+        "httpMethod": "GET",
+        "path": "qr/pending",
+        "responseMode": "responseNode",
+        "options": {}
+      },
+      "id": "pending-webhook",
+      "name": "Webhook Pending",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2,
+      "position": [220, 300]
+    },
+    {
+      "parameters": {
+        "operation": "executeQuery",
+        "query": "SELECT COALESCE(json_agg(t), '[]'::json) AS items FROM v_pending_warranty_approvals t;"
+      },
+      "id": "pending-postgres",
+      "name": "Fetch Pending View",
+      "type": "n8n-nodes-base.postgres",
+      "typeVersion": 2.5,
+      "position": [460, 300],
+      "credentials": {
+        "postgres": {
+          "id": "REPLACE_WITH_CREDENTIAL_ID",
+          "name": "almuqrin_postgres_n8n_qr_worker"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "respondWith": "json",
+        "responseBody": "={{ { ok: true, count: ($json.items || []).length, items: $json.items || [] } }}",
+        "options": { "responseCode": 200 }
+      },
+      "id": "pending-respond",
+      "name": "Respond 200",
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.1,
+      "position": [700, 300]
+    }
+  ],
+  "connections": {
+    "Webhook Pending": { "main": [[{ "node": "Fetch Pending View", "type": "main", "index": 0 }]] },
+    "Fetch Pending View": { "main": [[{ "node": "Respond 200", "type": "main", "index": 0 }]] }
+  },
+  "active": false,
+  "settings": { "executionOrder": "v1" }
+}

@@ -1,0 +1,108 @@
+{
+  "name": "AMQ QR - 01 Warranty Intake",
+  "nodes": [
+    {
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "qr-warranty-request",
+        "responseMode": "responseNode",
+        "options": {
+          "rawBody": true
+        }
+      },
+      "id": "intake-webhook",
+      "name": "Webhook Intake",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2,
+      "position": [220, 300]
+    },
+    {
+      "parameters": {
+        "jsCode": "const crypto = require('crypto');\nconst item = $input.first();\nconst headers = item.json.headers || {};\nconst sig = String(headers['x-signature-hmac-sha256'] || '').trim().toLowerCase();\nconst ts = String(headers['x-timestamp'] || '').trim();\nconst secret = String($env.ALMUQRIN_HMAC_SECRET || '').trim();\n\nif (!secret || !sig || !ts) {\n  return [{ json: { ok: false, statusCode: 401, error: 'MISSING_SIGNATURE' } }];\n}\n\nconst nowMs = Date.now();\nconst tsMs = Number(ts);\nif (!Number.isFinite(tsMs) || Math.abs(nowMs - tsMs) > 5 * 60 * 1000) {\n  return [{ json: { ok: false, statusCode: 401, error: 'TIMESTAMP_EXPIRED' } }];\n}\n\nconst rawBody = item.binary?.data ? Buffer.from(item.binary.data.data, 'base64').toString('utf8') : JSON.stringify(item.json.body || {});\nconst expected = crypto.createHmac('sha256', secret).update(`${ts}.${rawBody}`).digest('hex');\nif (sig.length !== expected.length || !crypto.timingSafeEqual(Buffer.from(sig), Buffer.from(expected))) {\n  return [{ json: { ok: false, statusCode: 401, error: 'INVALID_SIGNATURE' } }];\n}\n\nconst body = item.json.body || JSON.parse(rawBody || '{}');\nconst months = Math.min(120, Math.max(1, parseInt(body.warranty_months || 24, 10)));\nconst issuedDate = String(body.issued_date || new Date().toISOString().slice(0, 10));\nconst exp = new Date(`${issuedDate}T00:00:00Z`);\nexp.setUTCMonth(exp.getUTCMonth() + months);\nconst expiresDate = exp.toISOString().slice(0, 10);\n\nconst cleanPhone = (val) => {\n  const d = String(val || '').replace(/[٠-٩]/g, (c) => String('٠١٢٣٤٥٦٧٨٩'.indexOf(c))).replace(/\\D+/g, '');\n  if (/^9665\\d{8}$/.test(d)) return d;\n  if (/^009665\\d{8}$/.test(d)) return d.slice(2);\n  if (/^05\\d{8}$/.test(d)) return `966${d.slice(1)}`;\n  if (/^5\\d{8}$/.test(d)) return `966${d}`;\n  return null;\n};\n\nconst serialNumber = String(body.serial_number || '').trim().toUpperCase();\nconst parts = serialNumber.split('-');\nconst serialBase = parts.length >= 5 ? parts.slice(0, 5).join('-') : serialNumber;\nconst invoiceNumber = String(body.invoice_number || '').trim().toUpperCase();\nconst clientName = String(body.client_name || '').trim();\nconst itemName = String(body.item_name || '').trim();\nconst categoryCode = String(body.category_code || 'MJ').trim().toUpperCase();\nconst unitIndex = Math.max(1, parseInt(body.unit_index || 1, 10));\nconst certNo = String(body.certificate_no || `CERT-${serialBase}`).trim().toUpperCase();\n\nif (!serialNumber || !invoiceNumber || !clientName || !itemName) {\n  return [{ json: { ok: false, statusCode: 400, error: 'MISSING_REQUIRED_FIELDS' } }];\n}\n\nreturn [{ json: {\n  ok: true,\n  statusCode: 201,\n  invoice_id: crypto.randomUUID(),\n  unit_id: crypto.randomUUID(),\n  invoice_number: invoiceNumber,\n  client_name: clientName,\n  issued_date: issuedDate,\n  source_channel: String(body.source_channel || 'QR_HUB').toUpperCase(),\n  serial_number: serialNumber,\n  serial_base: serialBase,\n  certificate_no: certNo,\n  unit_index: unitIndex,\n  category_code: categoryCode,\n  item_name: itemName,\n  warranty_months: months,\n  warranty_expires: expiresDate,\n  client_phone_e164: cleanPhone(body.client_phone || body.client_phone_e164)\n} }];"
+      },
+      "id": "intake-verify",
+      "name": "Verify HMAC & Normalize",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [440, 300]
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "boolean": [
+            {
+              "value1": "={{ $json.ok }}",
+              "value2": true
+            }
+          ]
+        }
+      },
+      "id": "intake-if-valid",
+      "name": "Valid Request?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2,
+      "position": [660, 300]
+    },
+    {
+      "parameters": {
+        "operation": "executeQuery",
+        "query": "WITH upserted_invoice AS (\n  INSERT INTO invoices (id, invoice_number, client_name, issued_date, source_channel)\n  VALUES ($1::uuid, $2, $3, $4::date, $5)\n  ON CONFLICT (invoice_number) DO UPDATE SET\n    client_name = EXCLUDED.client_name\n  RETURNING id\n)\nINSERT INTO warranty_units (\n  id, serial_number, serial_base, certificate_no, invoice_id,\n  unit_index, category_code, item_name, warranty_months,\n  warranty_expires, status, client_phone_e164\n)\nSELECT\n  $6::uuid, $7, $8, $9, upserted_invoice.id,\n  $10::integer, $11, $12, $13::integer,\n  $14::date, 'PENDING_APPROVAL', $15\nFROM upserted_invoice\nON CONFLICT (serial_number) DO NOTHING\nRETURNING serial_number, certificate_no, status, warranty_expires;",
+        "options": {
+          "queryReplacement": "={{ [$json.invoice_id, $json.invoice_number, $json.client_name, $json.issued_date, $json.source_channel, $json.unit_id, $json.serial_number, $json.serial_base, $json.certificate_no, $json.unit_index, $json.category_code, $json.item_name, $json.warranty_months, $json.warranty_expires, $json.client_phone_e164] }}"
+        }
+      },
+      "id": "intake-postgres",
+      "name": "Upsert Invoice & Unit",
+      "type": "n8n-nodes-base.postgres",
+      "typeVersion": 2.5,
+      "position": [880, 220],
+      "credentials": {
+        "postgres": {
+          "id": "REPLACE_WITH_CREDENTIAL_ID",
+          "name": "almuqrin_postgres_n8n_qr_worker"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "respondWith": "json",
+        "responseBody": "={{ { ok: true, serial_number: $json.serial_number || $('Verify HMAC & Normalize').item.json.serial_number, certificate_no: $json.certificate_no || $('Verify HMAC & Normalize').item.json.certificate_no, status: $json.status || 'PENDING_APPROVAL', warranty_expires: $json.warranty_expires || $('Verify HMAC & Normalize').item.json.warranty_expires } }}",
+        "options": {
+          "responseCode": 201
+        }
+      },
+      "id": "intake-respond-ok",
+      "name": "Respond 201",
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.1,
+      "position": [1100, 220]
+    },
+    {
+      "parameters": {
+        "respondWith": "json",
+        "responseBody": "={{ { ok: false, error: $json.error } }}",
+        "options": {
+          "responseCode": "={{ $json.statusCode || 400 }}"
+        }
+      },
+      "id": "intake-respond-err",
+      "name": "Respond Error",
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.1,
+      "position": [880, 420]
+    }
+  ],
+  "connections": {
+    "Webhook Intake": { "main": [[{ "node": "Verify HMAC & Normalize", "type": "main", "index": 0 }]] },
+    "Verify HMAC & Normalize": { "main": [[{ "node": "Valid Request?", "type": "main", "index": 0 }]] },
+    "Valid Request?": {
+      "main": [
+        [{ "node": "Upsert Invoice & Unit", "type": "main", "index": 0 }],
+        [{ "node": "Respond Error", "type": "main", "index": 0 }]
+      ]
+    },
+    "Upsert Invoice & Unit": { "main": [[{ "node": "Respond 201", "type": "main", "index": 0 }]] }
+  },
+  "active": false,
+  "settings": { "executionOrder": "v1" }
+}

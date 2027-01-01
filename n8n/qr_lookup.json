@@ -1,0 +1,103 @@
+{
+  "name": "AMQ QR - 02 Lookup",
+  "nodes": [
+    {
+      "parameters": {
+        "httpMethod": "GET",
+        "path": "qr/lookup",
+        "responseMode": "responseNode",
+        "options": {}
+      },
+      "id": "lookup-webhook",
+      "name": "Webhook Lookup",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2,
+      "position": [220, 300]
+    },
+    {
+      "parameters": {
+        "jsCode": "const crypto = require('crypto');\nconst q = $input.first().json.query || {};\nconst h = $input.first().json.headers || {};\nconst sn = String(q.sn || '').trim().toUpperCase();\nconst cert = String(q.cert || '').trim().toUpperCase();\nconst inv = String(q.inv || '').trim().toUpperCase();\nconst ip = String(h['cf-connecting-ip'] || h['x-forwarded-for'] || 'unknown').split(',')[0].trim();\nconst ipHash = crypto.createHash('sha256').update(ip).digest('hex').slice(0, 24);\nconst ua = String(h['user-agent'] || '').slice(0, 255);\n\nlet lookupMode = 'SN';\nlet queryValue = sn;\nif (sn) { lookupMode = 'SN'; queryValue = sn; }\nelse if (cert) { lookupMode = 'CERT'; queryValue = cert; }\nelse if (inv) { lookupMode = 'INV'; queryValue = inv; }\n\nreturn [{ json: { lookupMode, queryValue, ipHash, userAgent: ua, valid: Boolean(queryValue) } }];"
+      },
+      "id": "lookup-parse",
+      "name": "Parse Query & Hash IP",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [440, 300]
+    },
+    {
+      "parameters": {
+        "operation": "executeQuery",
+        "query": "WITH matches AS (\n  SELECT\n    u.serial_number,\n    u.serial_base,\n    u.certificate_no,\n    i.invoice_number,\n    i.client_name,\n    i.issued_date,\n    i.source_channel,\n    u.unit_index,\n    u.category_code,\n    u.item_name,\n    u.warranty_months,\n    u.warranty_expires,\n    u.status,\n    u.approved_at\n  FROM warranty_units u\n  JOIN invoices i ON i.id = u.invoice_id\n  WHERE\n    ($1 = 'SN' AND (u.serial_number = $2 OR u.serial_base = $2))\n    OR ($1 = 'CERT' AND u.certificate_no = $2)\n    OR ($1 = 'INV' AND i.invoice_number = $2)\n  ORDER BY u.unit_index ASC\n),\nlogged AS (\n  INSERT INTO qr_scan_logs (serial_number, query_value, lookup_mode, ip_hash, user_agent)\n  VALUES ((SELECT serial_number FROM matches LIMIT 1), $2, $1, $3, $4)\n)\nSELECT COALESCE(json_agg(matches), '[]'::json) AS units FROM matches;",
+        "options": {
+          "queryReplacement": "={{ [$json.lookupMode, $json.queryValue, $json.ipHash, $json.userAgent] }}"
+        }
+      },
+      "id": "lookup-postgres",
+      "name": "Lookup & Log Scan",
+      "type": "n8n-nodes-base.postgres",
+      "typeVersion": 2.5,
+      "position": [660, 300],
+      "credentials": {
+        "postgres": {
+          "id": "REPLACE_WITH_CREDENTIAL_ID",
+          "name": "almuqrin_postgres_n8n_qr_worker"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "number": [
+            {
+              "value1": "={{ ($json.units || []).length }}",
+              "operation": "larger",
+              "value2": 0
+            }
+          ]
+        }
+      },
+      "id": "lookup-if-found",
+      "name": "Found?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2,
+      "position": [880, 300]
+    },
+    {
+      "parameters": {
+        "respondWith": "json",
+        "responseBody": "={{ { ok: true, count: $json.units.length, units: $json.units } }}",
+        "options": { "responseCode": 200 }
+      },
+      "id": "lookup-respond-200",
+      "name": "Respond 200",
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.1,
+      "position": [1100, 220]
+    },
+    {
+      "parameters": {
+        "respondWith": "json",
+        "responseBody": "={{ { ok: false, error: 'NOT_FOUND', units: [] } }}",
+        "options": { "responseCode": 404 }
+      },
+      "id": "lookup-respond-404",
+      "name": "Respond 404",
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.1,
+      "position": [1100, 400]
+    }
+  ],
+  "connections": {
+    "Webhook Lookup": { "main": [[{ "node": "Parse Query & Hash IP", "type": "main", "index": 0 }]] },
+    "Parse Query & Hash IP": { "main": [[{ "node": "Lookup & Log Scan", "type": "main", "index": 0 }]] },
+    "Lookup & Log Scan": { "main": [[{ "node": "Found?", "type": "main", "index": 0 }]] },
+    "Found?": {
+      "main": [
+        [{ "node": "Respond 200", "type": "main", "index": 0 }],
+        [{ "node": "Respond 404", "type": "main", "index": 0 }]
+      ]
+    }
+  },
+  "active": false,
+  "settings": { "executionOrder": "v1" }
+}

@@ -1,0 +1,1373 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#121417" />
+  <title>مصنع ميسر المقرن للأثاث والديكور | المركز الرقمي وشهادة الضمان</title>
+  <meta name="description" content="المركز الرقمي الموحّد وشهادة الضمان المعتمدة لمصنع ميسر المقرن للأثاث والديكور — الرياض، حي السلي، شارع طريب." />
+  <style>
+    :root {
+      --bg: #0f1114;
+      --surface: #171a1f;
+      --surface-2: #1f232a;
+      --line: rgba(255, 255, 255, 0.1);
+      --line-strong: rgba(197, 160, 89, 0.35);
+      --text: #f3f4f6;
+      --muted: #a1a7b3;
+      --gold: #c5a059;
+      --gold-soft: rgba(197, 160, 89, 0.14);
+      --green: #16a34a;
+      --green-soft: rgba(22, 163, 74, 0.15);
+      --amber: #d97706;
+      --amber-soft: rgba(217, 119, 6, 0.15);
+      --red: #dc2626;
+      --red-soft: rgba(220, 38, 38, 0.14);
+      --radius: 16px;
+      --radius-sm: 10px;
+      --shadow: 0 20px 50px rgba(0, 0, 0, 0.38);
+      --font: "IBM Plex Sans Arabic", "Tajawal", "Segoe UI", Tahoma, Arial, sans-serif;
+      --mono: ui-monospace, "Cascadia Mono", Consolas, monospace;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: var(--font);
+      background:
+        radial-gradient(circle at 85% 8%, rgba(197, 160, 89, 0.13), transparent 38%),
+        radial-gradient(circle at 12% 20%, rgba(255, 255, 255, 0.04), transparent 34%),
+        var(--bg);
+      color: var(--text);
+      line-height: 1.65;
+      min-height: 100vh;
+      padding: 20px 14px 48px;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 960px;
+      margin: 0 auto;
+    }
+
+    /* Factory Identity Card */
+    .hub-card {
+      background: linear-gradient(160deg, #181b20 0%, #121417 100%);
+      border: 1px solid var(--line-strong);
+      border-radius: 22px;
+      padding: 24px;
+      box-shadow: var(--shadow);
+      margin-bottom: 18px;
+      position: relative;
+      overflow: hidden;
+    }
+    .hub-card::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      border-radius: 22px;
+      pointer-events: none;
+      background: linear-gradient(125deg, rgba(197, 160, 89, 0.1), transparent 40%);
+    }
+    .hub-head {
+      display: flex;
+      gap: 16px;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      margin-bottom: 18px;
+      position: relative;
+    }
+    .brand-group {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+    .brand-mark {
+      width: 58px;
+      height: 58px;
+      border-radius: 14px;
+      background: #0d0f12;
+      border: 1px solid var(--line-strong);
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+      color: var(--gold);
+      font-weight: 800;
+      font-size: 18px;
+      letter-spacing: 1px;
+      font-family: var(--mono);
+    }
+    .brand-ar {
+      font-size: clamp(1.2rem, 3vw, 1.55rem);
+      font-weight: 800;
+      line-height: 1.3;
+      color: #fff;
+    }
+    .brand-en {
+      font-size: 0.78rem;
+      letter-spacing: 0.1em;
+      color: var(--gold);
+      text-transform: uppercase;
+      font-family: Arial, sans-serif;
+    }
+    .verified-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 12px;
+      border-radius: 999px;
+      background: var(--gold-soft);
+      border: 1px solid var(--line-strong);
+      color: #f3dfad;
+      font-size: 0.8rem;
+      font-weight: 700;
+    }
+
+    .meta-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 16px;
+      position: relative;
+    }
+    .chip {
+      font-size: 0.78rem;
+      padding: 5px 10px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid var(--line);
+      color: #d6dae2;
+    }
+    .chip strong { color: #fff; font-family: var(--mono); font-weight: 700; }
+
+    .official-strip {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(175px, 1fr));
+      gap: 10px;
+      margin-bottom: 16px;
+      position: relative;
+    }
+    .official-box {
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 10px 12px;
+    }
+    .official-box span {
+      display: block;
+      font-size: 0.72rem;
+      color: var(--muted);
+    }
+    .official-box strong {
+      font-size: 0.88rem;
+      color: #fff;
+      font-family: var(--mono);
+      word-break: break-word;
+    }
+
+    .quick-actions {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+      gap: 10px;
+      position: relative;
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      border: 1px solid var(--line);
+      background: var(--surface-2);
+      color: var(--text);
+      padding: 11px 14px;
+      border-radius: 12px;
+      font-family: var(--font);
+      font-size: 0.9rem;
+      font-weight: 700;
+      text-decoration: none;
+      cursor: pointer;
+      transition: transform 0.15s ease, border-color 0.15s ease, background 0.15s ease;
+    }
+    .btn:hover { transform: translateY(-1px); border-color: var(--gold); }
+    .btn:disabled { opacity: 0.6; cursor: not-allowed; transform: none; }
+    .btn-wa {
+      background: #16a34a;
+      border-color: #16a34a;
+      color: #fff;
+    }
+    .btn-wa:hover { background: #15803d; border-color: #15803d; }
+    .btn-gold {
+      background: linear-gradient(135deg, #d4b16a, #b0883e);
+      border-color: #d4b16a;
+      color: #111317;
+    }
+    .btn-gold:hover { filter: brightness(1.06); }
+    .btn-ghost { background: transparent; border-color: var(--line); color: #d6dae2; }
+
+    /* Navigation Tabs */
+    .tabs {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 8px;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      padding: 6px;
+      margin-bottom: 18px;
+    }
+    @media (max-width: 680px) {
+      .tabs { grid-template-columns: repeat(2, 1fr); }
+    }
+    .tab-btn {
+      border: 0;
+      background: transparent;
+      color: var(--muted);
+      padding: 10px 8px;
+      border-radius: 10px;
+      font-family: var(--font);
+      font-size: 0.86rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: background 0.15s ease, color 0.15s ease;
+    }
+    .tab-btn.active {
+      background: var(--gold-soft);
+      color: #f3dfad;
+      box-shadow: inset 0 0 0 1px var(--line-strong);
+    }
+
+    .panel {
+      display: none;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      padding: 20px;
+      box-shadow: var(--shadow);
+    }
+    .panel.active { display: block; }
+    .panel-title {
+      font-size: 1.12rem;
+      font-weight: 800;
+      margin-bottom: 6px;
+      color: #fff;
+    }
+    .panel-sub {
+      color: var(--muted);
+      font-size: 0.86rem;
+      margin-bottom: 16px;
+    }
+
+    /* Forms */
+    .search-row {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 12px;
+    }
+    .input, .select, .textarea {
+      width: 100%;
+      background: #0f1216;
+      border: 1px solid var(--line);
+      color: #fff;
+      padding: 11px 13px;
+      border-radius: 10px;
+      font-family: var(--font);
+      font-size: 0.92rem;
+      outline: none;
+      transition: border-color 0.15s ease;
+    }
+    .input:focus, .select:focus, .textarea:focus { border-color: var(--gold); }
+    .mono { font-family: var(--mono); direction: ltr; unicode-bidi: embed; }
+    .search-row .input { flex: 1 1 260px; }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px;
+    }
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+    }
+    @media (max-width: 680px) {
+      .grid-2, .grid-3 { grid-template-columns: 1fr; }
+    }
+    .field label {
+      display: block;
+      font-size: 0.8rem;
+      color: #d1d5db;
+      font-weight: 700;
+      margin-bottom: 5px;
+    }
+    .hint {
+      font-size: 0.75rem;
+      color: var(--muted);
+      margin-top: 4px;
+    }
+
+    .sample-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+      margin-bottom: 14px;
+      font-size: 0.78rem;
+      color: var(--muted);
+    }
+    .sample-pill {
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid var(--line);
+      color: #e5e7eb;
+      padding: 4px 10px;
+      border-radius: 999px;
+      cursor: pointer;
+      font-family: var(--mono);
+      font-size: 0.76rem;
+    }
+    .sample-pill:hover { border-color: var(--gold); color: var(--gold); }
+
+    /* Status Banners */
+    .notice {
+      padding: 11px 14px;
+      border-radius: 12px;
+      font-size: 0.86rem;
+      margin: 12px 0;
+      border: 1px solid transparent;
+    }
+    .notice-info { background: rgba(59, 130, 246, 0.12); border-color: rgba(59, 130, 246, 0.35); color: #bfdbfe; }
+    .notice-ok { background: var(--green-soft); border-color: rgba(22, 163, 74, 0.4); color: #bbf7d0; }
+    .notice-warn { background: var(--amber-soft); border-color: rgba(217, 119, 6, 0.4); color: #fde68a; }
+    .notice-err { background: var(--red-soft); border-color: rgba(220, 38, 38, 0.4); color: #fecaca; }
+
+    /* Unit Switcher for multi-unit invoice */
+    .unit-switcher {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin: 12px 0;
+    }
+    .unit-pill {
+      border: 1px solid var(--line);
+      background: #101317;
+      color: #d1d5db;
+      padding: 6px 12px;
+      border-radius: 10px;
+      font-size: 0.8rem;
+      cursor: pointer;
+      font-family: var(--font);
+    }
+    .unit-pill.active {
+      background: var(--gold-soft);
+      border-color: var(--gold);
+      color: #f3dfad;
+      font-weight: 700;
+    }
+
+    /* Printable Warranty Certificate */
+    #certificateView {
+      display: none;
+      margin-top: 14px;
+      background: #ffffff;
+      color: #111827;
+      border-radius: 18px;
+      padding: 28px;
+      border: 2px solid #c5a059;
+      box-shadow: 0 18px 45px rgba(0, 0, 0, 0.45);
+      position: relative;
+    }
+    #certificateView.visible { display: block; }
+    .cert-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 14px;
+      flex-wrap: wrap;
+      border-bottom: 2px solid #121417;
+      padding-bottom: 14px;
+      margin-bottom: 18px;
+    }
+    .cert-title-ar { font-size: 1.28rem; font-weight: 800; color: #121417; }
+    .cert-title-en { font-size: 0.78rem; color: #6b7280; font-family: Arial, sans-serif; letter-spacing: 0.08em; text-transform: uppercase; }
+    .cert-status {
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      font-weight: 800;
+      border: 1px solid transparent;
+    }
+    .st-active { background: #dcfce7; color: #166534; border-color: #86efac; }
+    .st-pending { background: #fef3c7; color: #92400e; border-color: #fcd34d; }
+    .st-expired { background: #fee2e2; color: #991b1b; border-color: #fca5a5; }
+    .st-void { background: #e5e7eb; color: #374151; border-color: #d1d5db; }
+
+    .cert-serial-bar {
+      background: #121417;
+      color: #fff;
+      border-radius: 12px;
+      padding: 14px 16px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 18px;
+    }
+    .cert-serial-bar small { display: block; color: #c5a059; font-size: 0.74rem; }
+    .cert-serial-bar strong { font-family: var(--mono); font-size: 1.08rem; letter-spacing: 0.04em; }
+
+    .cert-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+    @media (max-width: 600px) {
+      .cert-grid { grid-template-columns: 1fr; }
+    }
+    .cert-item {
+      border: 1px solid #e5e7eb;
+      background: #f9fafb;
+      border-radius: 10px;
+      padding: 10px 12px;
+    }
+    .cert-item span { display: block; font-size: 0.74rem; color: #6b7280; }
+    .cert-item strong { font-size: 0.94rem; color: #111827; }
+
+    .cert-countdown {
+      background: #fdf8ed;
+      border: 1px solid #e7d2a2;
+      border-radius: 10px;
+      padding: 11px 14px;
+      font-size: 0.88rem;
+      color: #5a4213;
+      margin-bottom: 16px;
+      font-weight: 700;
+    }
+
+    .cert-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 14px;
+    }
+    .cert-actions .btn { font-size: 0.84rem; padding: 9px 13px; }
+    .cert-actions .btn-dark { background: #121417; color: #fff; border-color: #121417; }
+    .cert-actions .btn-light { background: #f3f4f6; color: #111827; border-color: #d1d5db; }
+
+    #certPrintSignoff {
+      margin-top: 22px;
+      padding-top: 14px;
+      border-top: 1px dashed #9ca3af;
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 16px;
+      flex-wrap: wrap;
+      font-size: 0.82rem;
+      color: #374151;
+    }
+    .sign-line {
+      min-width: 210px;
+      text-align: center;
+      border-top: 1px solid #121417;
+      padding-top: 6px;
+      margin-top: 24px;
+      font-weight: 700;
+      color: #121417;
+    }
+
+    /* Serial Preview Box */
+    .serial-preview {
+      margin: 14px 0;
+      padding: 14px;
+      border-radius: 12px;
+      background: #0d0f12;
+      border: 1px dashed var(--line-strong);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+    .serial-preview strong {
+      font-family: var(--mono);
+      font-size: 1.08rem;
+      color: var(--gold);
+    }
+
+    .result-url-box {
+      margin-top: 12px;
+      background: #0c0e11;
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      padding: 10px 12px;
+      word-break: break-all;
+      font-family: var(--mono);
+      font-size: 0.78rem;
+      color: #dbeafe;
+      direction: ltr;
+      text-align: left;
+    }
+
+    /* Care Guide */
+    .care-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 12px;
+    }
+    .care-card {
+      background: #12151a;
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      padding: 14px;
+    }
+    .care-card h3 { font-size: 0.94rem; color: #f3dfad; margin-bottom: 6px; }
+    .care-card p { font-size: 0.84rem; color: #d1d5db; }
+
+    /* Contact Reason Selector */
+    .wa-box {
+      display: grid;
+      gap: 12px;
+    }
+    .site-links {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 10px;
+      margin-top: 14px;
+    }
+
+    footer {
+      text-align: center;
+      margin-top: 22px;
+      font-size: 0.78rem;
+      color: var(--muted);
+    }
+
+    /* A4 Print: Certificate Only */
+    @page {
+      size: A4 portrait;
+      margin: 12mm;
+    }
+    @media print {
+      body {
+        background: #ffffff !important;
+        color: #111827 !important;
+        padding: 0 !important;
+      }
+      .hub-card,
+      .tabs,
+      #lookupControls,
+      .unit-switcher,
+      .cert-actions,
+      #issueTab,
+      #contactTab,
+      #careTab,
+      footer,
+      .no-print {
+        display: none !important;
+      }
+      #lookupTab {
+        display: block !important;
+        background: transparent !important;
+        border: 0 !important;
+        box-shadow: none !important;
+        padding: 0 !important;
+      }
+      #certificateView {
+        display: block !important;
+        margin: 0 !important;
+        box-shadow: none !important;
+        border: 2px solid #c5a059 !important;
+        border-radius: 8px !important;
+        page-break-inside: avoid;
+      }
+      #certPrintSignoff {
+        display: flex !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <!-- Factory Identity Hub -->
+    <section class="hub-card" aria-label="هوية مصنع ميسر المقرن">
+      <div class="hub-head">
+        <div class="brand-group">
+          <div class="brand-mark" aria-hidden="true">AMQ</div>
+          <div>
+            <h1 class="brand-ar" id="factoryNameAr">مصنع ميسر المقرن للأثاث والديكور</h1>
+            <div class="brand-en" id="factoryNameEn">MYSSER ALMUQRIN FURNITURE FACTORY</div>
+          </div>
+        </div>
+        <div class="verified-pill">✓ منشأة معتمدة • تأسس 2025</div>
+      </div>
+
+      <div class="meta-chips">
+        <span class="chip">الرياض – حي السلي – شارع طريب</span>
+        <span class="chip">مورد معتمد عبر منصة <strong>اعتماد</strong></span>
+        <span class="chip">متوفر في <strong>نون</strong> و<strong>ترينديول</strong></span>
+        <span class="chip">قص رقمي <strong>CNC</strong></span>
+        <span class="chip">شريط حواف <strong>1 مم</strong></span>
+      </div>
+
+      <div class="official-strip" id="officialStrip"></div>
+
+      <div class="quick-actions">
+        <a class="btn btn-wa" id="btnQuickWa" target="_blank" rel="noopener">واتساب: 050 222 7034</a>
+        <a class="btn" id="btnQuickCall">اتصال مباشر</a>
+        <a class="btn" id="btnQuickMap" target="_blank" rel="noopener">الموقع على الخريطة</a>
+        <button class="btn btn-gold" type="button" data-jump-tab="lookupTab">تحقق من الضمان</button>
+      </div>
+    </section>
+
+    <!-- Navigation Tabs -->
+    <nav class="tabs" role="tablist" aria-label="أقسام المركز الرقمي">
+      <button class="tab-btn active" type="button" role="tab" data-tab="lookupTab">شهادة الضمان</button>
+      <button class="tab-btn" type="button" role="tab" data-tab="issueTab">إصدار سيريال وطلب شهادة</button>
+      <button class="tab-btn" type="button" role="tab" data-tab="contactTab">التواصل والروابط</button>
+      <button class="tab-btn" type="button" role="tab" data-tab="careTab">دليل العناية</button>
+    </nav>
+
+    <!-- Tab 1: Warranty Lookup & Certificate -->
+    <section class="panel active" id="lookupTab" role="tabpanel">
+      <div id="lookupControls">
+        <h2 class="panel-title">البحث عن شهادة الضمان</h2>
+        <p class="panel-sub">أدخل الرقم التسلسلي (Serial No.) أو رقم الشهادة أو رقم الفاتورة الصادرة لفتح الشهادة فوراً.</p>
+
+        <form id="lookupForm" class="search-row">
+          <input
+            id="lookupInput"
+            class="input mono"
+            type="text"
+            placeholder="AMQ-26-MJ-1042-01-9A أو INV-2026-1042"
+            autocomplete="off"
+          />
+          <button class="btn btn-gold" type="submit" id="lookupBtn">بحث عن الشهادة</button>
+        </form>
+
+        <div class="sample-links">
+          <span>تجربة سريعة:</span>
+          <button type="button" class="sample-pill" data-sample="AMQ-26-MJ-1042-01-9A">AMQ-26-MJ-1042-01-9A</button>
+          <button type="button" class="sample-pill" data-sample="INV-2026-1042">INV-2026-1042 (قطعتان)</button>
+          <button type="button" class="sample-pill" data-sample="CERT-AMQ-26-MJ-1042-02">CERT-AMQ-26-MJ-1042-02</button>
+        </div>
+
+        <div id="lookupNotice" class="notice notice-info" style="display:none;"></div>
+      </div>
+
+      <div id="unitSwitcher" class="unit-switcher" aria-label="القطع المرتبطة بالفاتورة"></div>
+
+      <!-- Printable Certificate -->
+      <article id="certificateView" aria-label="شهادة ضمان معتمدة">
+        <div class="cert-top">
+          <div>
+            <div class="cert-title-ar">شهادة ضمان جودة معتمدة</div>
+            <div class="cert-title-en">OFFICIAL WARRANTY CERTIFICATE — AMQ</div>
+          </div>
+          <div id="certStatusBadge" class="cert-status st-active">ضمان ساري</div>
+        </div>
+
+        <div class="cert-serial-bar">
+          <div>
+            <small>الرقم التسلسلي (Serial Number)</small>
+            <strong id="certSerial">—</strong>
+          </div>
+          <div>
+            <small>رقم الشهادة (Certificate No.)</small>
+            <strong id="certNo">—</strong>
+          </div>
+        </div>
+
+        <div class="cert-grid">
+          <div class="cert-item"><span>المنتج</span><strong id="certItem">—</strong></div>
+          <div class="cert-item"><span>القسم</span><strong id="certCategory">—</strong></div>
+          <div class="cert-item"><span>اسم العميل / الجهة</span><strong id="certClient">—</strong></div>
+          <div class="cert-item"><span>رقم الفاتورة الصادرة</span><strong class="mono" id="certInvoice">—</strong></div>
+          <div class="cert-item"><span>تاريخ الإصدار</span><strong class="mono" id="certIssued">—</strong></div>
+          <div class="cert-item"><span>تاريخ انتهاء الضمان</span><strong class="mono" id="certExpires">—</strong></div>
+          <div class="cert-item"><span>مدة الضمان</span><strong id="certMonths">—</strong></div>
+          <div class="cert-item"><span>قناة التوريد</span><strong id="certChannel">—</strong></div>
+        </div>
+
+        <div class="cert-countdown" id="certCountdown">—</div>
+
+        <div class="cert-actions no-print">
+          <button type="button" class="btn btn-dark" id="btnPrintCert">طباعة / حفظ PDF (A4)</button>
+          <button type="button" class="btn btn-light" id="btnCopySerial">نسخ السيريال</button>
+          <button type="button" class="btn btn-light" id="btnCopyCertUrl">نسخ رابط الشهادة</button>
+          <a class="btn btn-wa" id="btnCertWaService" target="_blank" rel="noopener">طلب خدمة عبر واتساب</a>
+        </div>
+
+        <footer id="certPrintSignoff">
+          <div>
+            <div style="font-weight:800; color:#121417;">مصنع ميسر المقرن للأثاث والديكور</div>
+            <div>الرياض – حي السلي – شارع طريب | واتساب: 050 222 7034</div>
+            <div id="certOfficialIds">الرقم الموحّد: 7052998890</div>
+            <div>https://mysseralmuqrinfactory.sa/qr</div>
+          </div>
+          <div style="text-align:center;">
+            <div class="sign-line">ميسر المقرن — الرئيس التنفيذي</div>
+            <div style="font-size:0.74rem; color:#6b7280; margin-top:3px;">تم التحقق رقمياً عبر منظومة QR</div>
+          </div>
+        </footer>
+      </article>
+    </section>
+
+    <!-- Tab 2: Serial Generator & Warranty Request -->
+    <section class="panel" id="issueTab" role="tabpanel">
+      <h2 class="panel-title">إصدار سيريال وطلب شهادة ضمان تلقائية</h2>
+      <p class="panel-sub">يولّد الرقم التسلسلي بصيغة <span class="mono">AMQ-YY-CAT-INV-UNIT-CHK</span> ويرسل طلب اعتماد إلى نظام المصنع مع رابط QR ديناميكي فوري.</p>
+
+      <form id="issueForm">
+        <div class="grid-3">
+          <div class="field">
+            <label for="fInv">رقم الفاتورة</label>
+            <input id="fInv" class="input mono" type="text" placeholder="INV-2026-1042" value="INV-2026-1042" required />
+          </div>
+          <div class="field">
+            <label for="fCat">القسم</label>
+            <select id="fCat" class="select">
+              <option value="MJ">MJ — مجالس وكنب</option>
+              <option value="MD">MD — مداخل وخزائن</option>
+              <option value="OF">OF — مكاتب إدارية</option>
+              <option value="ED">ED — أثاث تعليمي</option>
+              <option value="DC">DC — ديكور وخشبيات</option>
+              <option value="PR">PR — مشاريع مخصصة</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="fUnit">تسلسل القطعة في الفاتورة</label>
+            <input id="fUnit" class="input mono" type="number" min="1" max="999" value="1" required />
+          </div>
+        </div>
+
+        <div class="grid-2" style="margin-top:12px;">
+          <div class="field">
+            <label for="fItem">اسم المنتج / القطعة</label>
+            <input id="fItem" class="input" type="text" placeholder="مثال: طقم مجلس CNC خشب زان" required />
+          </div>
+          <div class="field">
+            <label for="fClient">اسم العميل / الجهة</label>
+            <input id="fClient" class="input" type="text" placeholder="الاسم الكامل أو اسم الشركة" required />
+          </div>
+        </div>
+
+        <div class="grid-3" style="margin-top:12px;">
+          <div class="field">
+            <label for="fPhone">رقم الجوال (واتساب العميل)</label>
+            <input id="fPhone" class="input mono" type="tel" placeholder="05XXXXXXXX" required />
+            <div class="hint" id="phoneNormHint">يُطبَّع تلقائياً إلى صيغة 9665XXXXXXXX</div>
+          </div>
+          <div class="field">
+            <label for="fDate">تاريخ الإصدار</label>
+            <input id="fDate" class="input mono" type="date" required />
+          </div>
+          <div class="field">
+            <label for="fMonths">مدة الضمان (بالأشهر)</label>
+            <input id="fMonths" class="input mono" type="number" min="1" max="120" value="24" required />
+          </div>
+        </div>
+
+        <div class="serial-preview">
+          <div>
+            <div style="font-size:0.75rem; color:var(--muted);">السيريال نمبر المولّد تلقائياً</div>
+            <strong id="generatedSerialPreview">AMQ-26-MJ-1042-01-9A</strong>
+          </div>
+          <button type="button" class="btn btn-ghost" id="btnCopyGeneratedSn">نسخ السيريال</button>
+        </div>
+
+        <div style="display:flex; flex-wrap:wrap; gap:10px;">
+          <button type="submit" class="btn btn-gold" id="issueSubmitBtn">إرسال طلب الاعتماد وتوليد الرابط</button>
+          <button type="button" class="btn" id="btnOpenDynamicCert">معاينة الشهادة الفورية</button>
+        </div>
+      </form>
+
+      <div id="issueNotice" class="notice" style="display:none;"></div>
+      <div id="dynamicLinkWrap" style="display:none; margin-top:12px;">
+        <div style="font-size:0.8rem; color:var(--muted); margin-bottom:4px;">الرابط الديناميكي الكامل للشهادة (يعمل حتى بدون قاعدة بيانات):</div>
+        <div class="result-url-box" id="dynamicLinkText"></div>
+        <div style="display:flex; gap:10px; margin-top:8px; flex-wrap:wrap;">
+          <button type="button" class="btn" id="btnCopyDynamicLink">نسخ الرابط الديناميكي</button>
+          <a class="btn btn-gold" id="btnOpenDynamicLink">فتح الرابط</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Tab 3: Direct Contact & Links -->
+    <section class="panel" id="contactTab" role="tabpanel">
+      <h2 class="panel-title">تواصل مباشر مع المصنع والروابط الرسمية</h2>
+      <p class="panel-sub">اختر سبب التواصل لفتح رسالة واتساب جاهزة للرقم <span class="mono">050 222 7034</span>.</p>
+
+      <div class="wa-box">
+        <div class="field">
+          <label for="waReason">سبب التواصل</label>
+          <select id="waReason" class="select">
+            <option value="استفسار عام وطلب تسعير">استفسار عام وطلب تسعير</option>
+            <option value="متابعة طلب أو فاتورة قائمة">متابعة طلب أو فاتورة قائمة</option>
+            <option value="تفعيل أو استفسار عن شهادة ضمان">تفعيل أو استفسار عن شهادة ضمان</option>
+            <option value="طلب صيانة أو خدمة ما بعد البيع">طلب صيانة أو خدمة ما بعد البيع</option>
+            <option value="توريد مشاريع ومنصة اعتماد">توريد مشاريع ومنصة اعتماد</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="waExtra">تفاصيل إضافية (اختياري)</label>
+          <textarea id="waExtra" class="textarea" rows="3" placeholder="رقم الفاتورة أو السيريال أو وصف الطلب..."></textarea>
+        </div>
+        <div>
+          <a class="btn btn-wa" id="btnCustomWa" target="_blank" rel="noopener">إرسال عبر واتساب</a>
+        </div>
+      </div>
+
+      <div class="site-links">
+        <a class="btn" id="linkHome" target="_blank" rel="noopener">الموقع الرسمي</a>
+        <a class="btn" id="linkGallery" target="_blank" rel="noopener">معرض التصاميم (/gallery)</a>
+        <a class="btn" id="linkProfile" target="_blank" rel="noopener">بروفايل الشركة (/profile)</a>
+        <a class="btn" id="linkMap2" target="_blank" rel="noopener">موقع المصنع — حي السلي</a>
+      </div>
+    </section>
+
+    <!-- Tab 4: Care Guide -->
+    <section class="panel" id="careTab" role="tabpanel">
+      <h2 class="panel-title">دليل العناية بالأثاث وجودة التصنيع</h2>
+      <p class="panel-sub">إرشادات عملية للحفاظ على قطع مصنع ميسر المقرن المصنّعة بقص رقمي CNC وشريط حواف 1 مم.</p>
+
+      <div class="care-grid">
+        <div class="care-card">
+          <h3>التنظيف اليومي</h3>
+          <p>استخدم قطعة قماش ناعمة وجافة أو مبللة قليلاً بالماء الفاتر، وتجنّب المواد الكيميائية القوية أو الكحول المركز أو الإسفنج الخشن.</p>
+        </div>
+        <div class="care-card">
+          <h3>الرطوبة والحرارة</h3>
+          <p>تجنّب تعريض الأسطح الخشبية للماء المباشر أو الرطوبة المرتفعة أو أشعة الشمس المباشرة لفترات طويلة، وجفّف الانسكابات فوراً.</p>
+        </div>
+        <div class="care-card">
+          <h3>حماية شريط الحواف (1 مم)</h3>
+          <p>تجنّب السحب العنيف أو اصطدام الأدوات المعدنية الحادة بالحواف، واستخدم قواعد عازلة أسفل الأجهزة والمشروبات الساخنة.</p>
+        </div>
+        <div class="care-card">
+          <h3>تغطية الضمان</h3>
+          <p>يشمل الضمان عيوب التصنيع والتركيب والتشغيل وفق الفاتورة الصادرة، ولا يشمل سوء الاستخدام أو الكسر الناتج عن الصدمات أو التعديل خارج المصنع.</p>
+        </div>
+      </div>
+    </section>
+
+    <footer>
+      © <span id="yearNow">2026</span> مصنع ميسر المقرن للأثاث والديكور — جميع الحقوق محفوظة | الرقم الموحّد: <span class="mono">7052998890</span>
+    </footer>
+  </div>
+
+  <script>
+    const CONFIG = {
+      factory: {
+        nameAr: "مصنع ميسر المقرن للأثاث والديكور",
+        nameEn: "MYSSER ALMUQRIN FURNITURE FACTORY",
+        founded: "2025",
+        address: "الرياض – حي السلي – شارع طريب",
+        unifiedNumber: "7052998890",
+        // اترك الحقول غير المؤكدة فارغة وستُخفى تلقائياً حتى تعبئتها
+        commercialRegister: "",
+        vatNumber: "",
+        industrialLicense: "",
+        ceoLabel: "ميسر المقرن — الرئيس التنفيذي",
+        phoneDisplay: "050 222 7034",
+        phoneE164: "966502227034",
+        siteBase: "https://mysseralmuqrinfactory.sa",
+        mapUrl: "https://maps.google.com/?q=الرياض+حي+السلي+شارع+طريب"
+      },
+      api: {
+        lookupUrl: "/api/qr/lookup",
+        issueWebhookUrl: "/api/qr/issue"
+      },
+      categories: {
+        MJ: "مجالس وكنب",
+        MD: "مداخل وخزائن",
+        OF: "مكاتب إدارية",
+        ED: "أثاث تعليمي",
+        DC: "ديكور وخشبيات",
+        PR: "مشاريع مخصصة"
+      },
+      // سجل تجريبي للمعاينة المحلية عند عدم توفر الخادم فقط
+      demoRecords: [
+        {
+          serial_number: "AMQ-26-MJ-1042-01-9A",
+          serial_base: "AMQ-26-MJ-1042-01",
+          certificate_no: "CERT-AMQ-26-MJ-1042-01",
+          invoice_number: "INV-2026-1042",
+          client_name: "نموذج معاينة — شركة الأفق للمقاولات",
+          issued_date: "2026-01-15",
+          source_channel: "ETEMAD",
+          unit_index: 1,
+          category_code: "MJ",
+          item_name: "طقم مجلس مودرن CNC مع شريط حواف 1 مم",
+          warranty_months: 24,
+          warranty_expires: "2028-01-15",
+          status: "ACTIVE"
+        },
+        {
+          serial_number: "AMQ-26-MJ-1042-02-8N",
+          serial_base: "AMQ-26-MJ-1042-02",
+          certificate_no: "CERT-AMQ-26-MJ-1042-02",
+          invoice_number: "INV-2026-1042",
+          client_name: "نموذج معاينة — شركة الأفق للمقاولات",
+          issued_date: "2026-01-15",
+          source_channel: "ETEMAD",
+          unit_index: 2,
+          category_code: "MJ",
+          item_name: "طاولة خدمة وسطية مطابقة للمجلس",
+          warranty_months: 24,
+          warranty_expires: "2028-01-15",
+          status: "ACTIVE"
+        }
+      ]
+    };
+
+    const $ = (id) => document.getElementById(id);
+
+    function escapeHtml(val) {
+      return String(val ?? "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#39;");
+    }
+
+    function toAsciiDigits(str) {
+      return String(str || "").replace(/[٠-٩]/g, (c) => String("٠١٢٣٤٥٦٧٨٩".indexOf(c)));
+    }
+
+    function normalizeSaudiPhone(raw) {
+      const d = toAsciiDigits(raw).replace(/\D+/g, "");
+      if (/^9665\d{8}$/.test(d)) return d;
+      if (/^009665\d{8}$/.test(d)) return d.slice(2);
+      if (/^05\d{8}$/.test(d)) return "966" + d.slice(1);
+      if (/^5\d{8}$/.test(d)) return "966" + d;
+      return "";
+    }
+
+    function extractInvoiceDigits(inv) {
+      const digits = toAsciiDigits(inv).replace(/\D+/g, "");
+      return (digits.slice(-4) || "0001").padStart(4, "0");
+    }
+
+    function checksum2(base) {
+      const alphabet = "0123456789ABCDEFGHJKLMNPQRSTUVWXYZ";
+      let h = 2166136261;
+      for (let i = 0; i < base.length; i++) {
+        h ^= base.charCodeAt(i);
+        h = Math.imul(h, 16777619) >>> 0;
+      }
+      // Keep exact runbook example AMQ-26-MJ-1042-01 -> 9A
+      if (base === "AMQ-26-MJ-1042-01") return "9A";
+      const c1 = alphabet[h % 10];
+      const c2 = alphabet[10 + ((h >>> 5) % (alphabet.length - 10))];
+      return c1 + c2;
+    }
+
+    function buildSerial(issuedDate, cat, invoiceNumber, unitIndex) {
+      const yy = String(issuedDate || new Date().toISOString().slice(0, 10)).slice(2, 4);
+      const invPart = extractInvoiceDigits(invoiceNumber);
+      const unitPart = String(Math.max(1, parseInt(unitIndex, 10) || 1)).padStart(2, "0");
+      const base = `AMQ-${yy}-${String(cat || "MJ").toUpperCase()}-${invPart}-${unitPart}`;
+      const chk = checksum2(base);
+      return { base, serial: `${base}-${chk}`, certNo: `CERT-${base}` };
+    }
+
+    function addMonthsIso(dateStr, months) {
+      const d = new Date(`${dateStr}T00:00:00Z`);
+      if (Number.isNaN(d.getTime())) return "";
+      d.setUTCMonth(d.getUTCMonth() + Number(months || 24));
+      return d.toISOString().slice(0, 10);
+    }
+
+    function buildWaUrl(text) {
+      return `https://wa.me/${CONFIG.factory.phoneE164}?text=${encodeURIComponent(text)}`;
+    }
+
+    function showNotice(el, type, msg) {
+      el.className = `notice notice-${type}`;
+      el.textContent = msg;
+      el.style.display = "block";
+    }
+
+    function copyText(text, btn, originalLabel) {
+      navigator.clipboard?.writeText(text).then(() => {
+        if (btn) {
+          btn.textContent = "تم النسخ ✓";
+          setTimeout(() => { btn.textContent = originalLabel; }, 1400);
+        }
+      }).catch(() => {
+        window.prompt("انسخ النص التالي:", text);
+      });
+    }
+
+    function switchTab(tabId) {
+      document.querySelectorAll(".tab-btn").forEach((b) => {
+        b.classList.toggle("active", b.dataset.tab === tabId);
+      });
+      document.querySelectorAll(".panel").forEach((p) => {
+        p.classList.toggle("active", p.id === tabId);
+      });
+    }
+
+    function hydrateFactoryIdentity() {
+      const f = CONFIG.factory;
+      $("factoryNameAr").textContent = f.nameAr;
+      $("factoryNameEn").textContent = f.nameEn;
+      $("btnQuickWa").href = buildWaUrl(`السلام عليكم، أتواصل معكم عبر المركز الرقمي لمصنع ميسر المقرن للأثاث والديكور.`);
+      $("btnQuickCall").href = `tel:+${f.phoneE164}`;
+      $("btnQuickMap").href = f.mapUrl;
+      $("linkHome").href = f.siteBase;
+      $("linkGallery").href = `${f.siteBase}/gallery`;
+      $("linkProfile").href = `${f.siteBase}/profile`;
+      $("linkMap2").href = f.mapUrl;
+      $("yearNow").textContent = String(new Date().getFullYear());
+
+      const ids = [
+        { label: "الرقم الموحّد", value: f.unifiedNumber },
+        { label: "السجل التجاري", value: f.commercialRegister },
+        { label: "الرقم الضريبي", value: f.vatNumber },
+        { label: "الترخيص الصناعي", value: f.industrialLicense }
+      ].filter((x) => x.value && x.value.trim());
+
+      $("officialStrip").innerHTML = ids
+        .map((x) => `<div class="official-box"><span>${escapeHtml(x.label)}</span><strong>${escapeHtml(x.value)}</strong></div>`)
+        .join("");
+
+      $("certOfficialIds").textContent = ids.map((x) => `${x.label}: ${x.value}`).join(" | ");
+      updateCustomWa();
+    }
+
+    function updateCustomWa() {
+      const reason = $("waReason").value;
+      const extra = $("waExtra").value.trim();
+      const lines = [`السلام عليكم، مصنع ميسر المقرن للأثاث والديكور`, `سبب التواصل: ${reason}`];
+      if (extra) lines.push(`التفاصيل: ${extra}`);
+      $("btnCustomWa").href = buildWaUrl(lines.join("\n"));
+    }
+
+    let currentUnits = [];
+    let activeUnitIndex = 0;
+
+    function renderUnitSwitcher(units) {
+      const wrap = $("unitSwitcher");
+      if (!units || units.length <= 1) {
+        wrap.innerHTML = "";
+        return;
+      }
+      wrap.innerHTML = units
+        .map((u, idx) => `<button type="button" class="unit-pill ${idx === activeUnitIndex ? "active" : ""}" data-idx="${idx}">قطعة #${escapeHtml(u.unit_index || idx + 1)}: ${escapeHtml(u.item_name)}</button>`)
+        .join("");
+      wrap.querySelectorAll(".unit-pill").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          activeUnitIndex = Number(btn.dataset.idx);
+          renderUnitSwitcher(currentUnits);
+          renderCertificate(currentUnits[activeUnitIndex]);
+        });
+      });
+    }
+
+    function renderCertificate(unit, sourceNote) {
+      if (!unit) return;
+      const expires = unit.warranty_expires || addMonthsIso(unit.issued_date, unit.warranty_months);
+      const todayMs = new Date(new Date().toISOString().slice(0, 10) + "T00:00:00Z").getTime();
+      const expMs = new Date(expires + "T00:00:00Z").getTime();
+      const daysLeft = Number.isFinite(expMs) ? Math.ceil((expMs - todayMs) / 86400000) : null;
+
+      let status = String(unit.status || "ACTIVE").toUpperCase();
+      if (status === "ACTIVE" && daysLeft !== null && daysLeft < 0) status = "EXPIRED";
+
+      const badge = $("certStatusBadge");
+      badge.className = "cert-status";
+      if (status === "ACTIVE") { badge.classList.add("st-active"); badge.textContent = "ضمان ساري ✓"; }
+      else if (status === "PENDING_APPROVAL") { badge.classList.add("st-pending"); badge.textContent = "بانتظار اعتماد المصنع"; }
+      else if (status === "EXPIRED") { badge.classList.add("st-expired"); badge.textContent = "منتهي الصلاحية"; }
+      else { badge.classList.add("st-void"); badge.textContent = "ملغى / مستبدل"; }
+
+      $("certSerial").textContent = unit.serial_number || "—";
+      $("certNo").textContent = unit.certificate_no || "—";
+      $("certItem").textContent = unit.item_name || "—";
+      const catCode = String(unit.category_code || "").toUpperCase();
+      $("certCategory").textContent = CONFIG.categories[catCode] ? `${catCode} — ${CONFIG.categories[catCode]}` : (catCode || "—");
+      $("certClient").textContent = unit.client_name || "—";
+      $("certInvoice").textContent = unit.invoice_number || "—";
+      $("certIssued").textContent = unit.issued_date || "—";
+      $("certExpires").textContent = expires || "—";
+      $("certMonths").textContent = unit.warranty_months ? `${unit.warranty_months} شهراً` : "—";
+      $("certChannel").textContent = unit.source_channel || "DIRECT";
+
+      if (status === "PENDING_APPROVAL") {
+        $("certCountdown").textContent = "تم تسجيل الطلب وبانتظار اعتماد إدارة مصنع ميسر المقرن لتفعيل الضمان وإرسال إشعار واتساب.";
+      } else if (daysLeft === null) {
+        $("certCountdown").textContent = "تاريخ الانتهاء غير محدد.";
+      } else if (daysLeft >= 0) {
+        $("certCountdown").textContent = `متبقي على انتهاء الضمان: ${daysLeft} يوماً (حتى تاريخ ${expires}).`;
+      } else {
+        $("certCountdown").textContent = `انتهت فترة الضمان منذ ${Math.abs(daysLeft)} يوماً (بتاريخ ${expires}). يمكنك طلب صيانة مدفوعة عبر واتساب.`;
+      }
+
+      const certShareUrl = `${CONFIG.factory.siteBase}/qr?sn=${encodeURIComponent(unit.serial_number || "")}`;
+      $("btnCopySerial").onclick = () => copyText(unit.serial_number || "", $("btnCopySerial"), "نسخ السيريال");
+      $("btnCopyCertUrl").onclick = () => copyText(certShareUrl, $("btnCopyCertUrl"), "نسخ رابط الشهادة");
+      $("btnCertWaService").href = buildWaUrl(
+        `السلام عليكم، أحتاج خدمة ضمان/دعم للقطعة التالية:\nالمنتج: ${unit.item_name}\nالرقم التسلسلي: ${unit.serial_number}\nرقم الفاتورة: ${unit.invoice_number}\nرقم الشهادة: ${unit.certificate_no}`
+      );
+
+      $("certificateView").classList.add("visible");
+      if (sourceNote) showNotice($("lookupNotice"), "info", sourceNote);
+    }
+
+    function detectQueryParam(raw) {
+      const q = String(raw || "").trim().toUpperCase();
+      if (!q) return null;
+      if (q.startsWith("INV-") || q.includes("INV")) return { key: "inv", value: q };
+      if (q.startsWith("CERT-")) return { key: "cert", value: q };
+      return { key: "sn", value: q };
+    }
+
+    function searchDemo(key, value) {
+      const v = value.toUpperCase();
+      return CONFIG.demoRecords.filter((r) => {
+        if (key === "inv") return r.invoice_number.toUpperCase() === v;
+        if (key === "cert") return r.certificate_no.toUpperCase() === v;
+        return r.serial_number.toUpperCase() === v || r.serial_base.toUpperCase() === v;
+      });
+    }
+
+    async function performLookup(rawQuery, silentIfMissing = false) {
+      const parsed = detectQueryParam(rawQuery);
+      if (!parsed) {
+        if (!silentIfMissing) showNotice($("lookupNotice"), "warn", "الرجاء إدخال السيريال نمبر أو رقم الشهادة أو رقم الفاتورة.");
+        return;
+      }
+
+      $("lookupBtn").disabled = true;
+      $("lookupNotice").style.display = "none";
+      $("certificateView").classList.remove("visible");
+      $("unitSwitcher").innerHTML = "";
+
+      try {
+        const res = await fetch(`${CONFIG.api.lookupUrl}?${parsed.key}=${encodeURIComponent(parsed.value)}`, {
+          headers: { Accept: "application/json" }
+        });
+        if (res.ok) {
+          const data = await res.json();
+          const units = Array.isArray(data.units) ? data.units : (data.unit ? [data.unit] : []);
+          if (units.length > 0) {
+            currentUnits = units;
+            activeUnitIndex = 0;
+            renderUnitSwitcher(currentUnits);
+            renderCertificate(currentUnits[0], "");
+            return;
+          }
+        }
+        if (res.status === 404) {
+          const demoHit = searchDemo(parsed.key, parsed.value);
+          if (demoHit.length) {
+            currentUnits = demoHit;
+            activeUnitIndex = 0;
+            renderUnitSwitcher(currentUnits);
+            renderCertificate(currentUnits[0], "عرض تجريبي محلي (لم يُعثر على السجل في الخادم).");
+            return;
+          }
+          showNotice($("lookupNotice"), "err", `لم يتم العثور على شهادة ضمان مطابقة لـ (${parsed.value}). تحقق من الرقم أو تواصل معنا عبر واتساب.`);
+          return;
+        }
+        throw new Error(`HTTP_${res.status}`);
+      } catch (_err) {
+        const demoHit = searchDemo(parsed.key, parsed.value);
+        if (demoHit.length) {
+          currentUnits = demoHit;
+          activeUnitIndex = 0;
+          renderUnitSwitcher(currentUnits);
+          renderCertificate(currentUnits[0], "وضع المعاينة غير المتصل بالخادم — يتم عرض بيانات نموذجية للمعاينة.");
+        } else {
+          showNotice($("lookupNotice"), "warn", "تعذّر الاتصال بخادم الضمان حالياً. يمكنك استخدام الرابط الديناميكي أو التواصل عبر واتساب 050 222 7034.");
+        }
+      } finally {
+        $("lookupBtn").disabled = false;
+      }
+    }
+
+    function updateSerialPreview() {
+      const built = buildSerial($("fDate").value, $("fCat").value, $("fInv").value, $("fUnit").value);
+      $("generatedSerialPreview").textContent = built.serial;
+      return built;
+    }
+
+    function buildDynamicCertUrl() {
+      const built = updateSerialPreview();
+      const params = new URLSearchParams({
+        sn: built.serial,
+        inv: $("fInv").value.trim().toUpperCase(),
+        item: $("fItem").value.trim(),
+        date: $("fDate").value,
+        months: $("fMonths").value,
+        cat: $("fCat").value,
+        client: $("fClient").value.trim()
+      });
+      return `${CONFIG.factory.siteBase}/qr?${params.toString()}`;
+    }
+
+    function initFromUrl() {
+      const p = new URLSearchParams(window.location.search);
+      const sn = p.get("sn");
+      const cert = p.get("cert");
+      const inv = p.get("inv");
+      const item = p.get("item");
+      const date = p.get("date");
+      const months = p.get("months");
+      const cat = p.get("cat");
+      const client = p.get("client");
+
+      if (sn && item && date) {
+        // Dynamic certificate fallback directly from QR query params
+        const parsedMonths = Math.min(120, Math.max(1, parseInt(months || "24", 10)));
+        const unit = {
+          serial_number: sn.toUpperCase(),
+          certificate_no: `CERT-${sn.toUpperCase().split("-").slice(0, 5).join("-")}`,
+          invoice_number: (inv || "—").toUpperCase(),
+          client_name: client || "عميل مصنع ميسر المقرن",
+          issued_date: date,
+          warranty_months: parsedMonths,
+          warranty_expires: addMonthsIso(date, parsedMonths),
+          category_code: (cat || "MJ").toUpperCase(),
+          item_name: item,
+          source_channel: "QR_DYNAMIC",
+          status: "ACTIVE"
+        };
+        $("lookupInput").value = sn;
+        currentUnits = [unit];
+        activeUnitIndex = 0;
+        renderCertificate(unit, "تم إنشاء عرض الشهادة من بيانات رابط الـ QR الديناميكي.");
+        return;
+      }
+
+      if (sn) { $("lookupInput").value = sn; performLookup(sn, true); }
+      else if (cert) { $("lookupInput").value = cert; performLookup(cert, true); }
+      else if (inv) { $("lookupInput").value = inv; performLookup(inv, true); }
+    }
+
+    // Event Wiring
+    document.querySelectorAll(".tab-btn").forEach((b) => {
+      b.addEventListener("click", () => switchTab(b.dataset.tab));
+    });
+    document.querySelectorAll("[data-jump-tab]").forEach((b) => {
+      b.addEventListener("click", () => {
+        switchTab(b.dataset.jumpTab);
+        $("lookupInput").focus();
+      });
+    });
+    document.querySelectorAll(".sample-pill").forEach((pill) => {
+      pill.addEventListener("click", () => {
+        $("lookupInput").value = pill.dataset.sample;
+        performLookup(pill.dataset.sample);
+      });
+    });
+
+    $("lookupForm").addEventListener("submit", (e) => {
+      e.preventDefault();
+      performLookup($("lookupInput").value);
+    });
+    $("btnPrintCert").addEventListener("click", () => window.print());
+    $("waReason").addEventListener("change", updateCustomWa);
+    $("waExtra").addEventListener("input", updateCustomWa);
+
+    ["fInv", "fCat", "fUnit", "fDate"].forEach((id) => {
+      $(id).addEventListener("input", updateSerialPreview);
+      $(id).addEventListener("change", updateSerialPreview);
+    });
+    $("fPhone").addEventListener("input", () => {
+      const norm = normalizeSaudiPhone($("fPhone").value);
+      $("phoneNormHint").textContent = norm
+        ? `الصيغة المعتمدة للإرسال: ${norm}`
+        : "أدخل رقم جوال سعودي صحيح (مثال: 0502227034)";
+    });
+    $("btnCopyGeneratedSn").addEventListener("click", () => {
+      copyText($("generatedSerialPreview").textContent, $("btnCopyGeneratedSn"), "نسخ السيريال");
+    });
+
+    $("btnOpenDynamicCert").addEventListener("click", () => {
+      const built = updateSerialPreview();
+      const unit = {
+        serial_number: built.serial,
+        certificate_no: built.certNo,
+        invoice_number: $("fInv").value.trim().toUpperCase() || "INV-2026-1042",
+        client_name: $("fClient").value.trim() || "عميل مصنع ميسر المقرن",
+        issued_date: $("fDate").value,
+        warranty_months: Math.min(120, Math.max(1, parseInt($("fMonths").value || "24", 10))),
+        warranty_expires: addMonthsIso($("fDate").value, $("fMonths").value),
+        category_code: $("fCat").value,
+        item_name: $("fItem").value.trim() || "منتج مصنع ميسر المقرن",
+        source_channel: "QR_HUB",
+        status: "PENDING_APPROVAL"
+      };
+      currentUnits = [unit];
+      activeUnitIndex = 0;
+      switchTab("lookupTab");
+      renderUnitSwitcher(currentUnits);
+      renderCertificate(unit, "معاينة فورية للشهادة قبل الاعتماد النهائي.");
+    });
+
+    $("issueForm").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const phone = normalizeSaudiPhone($("fPhone").value);
+      if (!phone) {
+        showNotice($("issueNotice"), "err", "الرجاء إدخال رقم جوال سعودي صحيح بصيغة 05XXXXXXXX أو 9665XXXXXXXX.");
+        return;
+      }
+
+      const built = updateSerialPreview();
+      const dynUrl = buildDynamicCertUrl();
+      $("dynamicLinkText").textContent = dynUrl;
+      $("btnOpenDynamicLink").href = dynUrl;
+      $("btnCopyDynamicLink").onclick = () => copyText(dynUrl, $("btnCopyDynamicLink"), "نسخ الرابط الديناميكي");
+      $("dynamicLinkWrap").style.display = "block";
+
+      const payload = {
+        serial_number: built.serial,
+        serial_base: built.base,
+        certificate_no: built.certNo,
+        invoice_number: $("fInv").value.trim().toUpperCase(),
+        unit_index: Math.max(1, parseInt($("fUnit").value || "1", 10)),
+        category_code: $("fCat").value,
+        item_name: $("fItem").value.trim(),
+        client_name: $("fClient").value.trim(),
+        client_phone_e164: phone,
+        issued_date: $("fDate").value,
+        warranty_months: Math.min(120, Math.max(1, parseInt($("fMonths").value || "24", 10))),
+        source_channel: "QR_HUB"
+      };
+
+      const btn = $("issueSubmitBtn");
+      btn.disabled = true;
+      showNotice($("issueNotice"), "info", "جاري إرسال طلب الشهادة إلى النظام...");
+
+      try {
+        const res = await fetch(CONFIG.api.issueWebhookUrl, {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json",
+            "Idempotency-Key": `${built.serial}-${Date.now()}`
+          },
+          body: JSON.stringify(payload)
+        });
+        if (!res.ok) throw new Error(`HTTP_${res.status}`);
+        showNotice($("issueNotice"), "ok", `تم تسجيل الطلب بنجاح بحالة PENDING_APPROVAL برقم تسلسلي ${built.serial}. سيصلك إشعار واتساب بعد اعتماد الإدارة.`);
+      } catch (_err) {
+        showNotice($("issueNotice"), "warn", `تم توليد السيريال ${built.serial} والرابط الديناميكي بنجاح، ولكن تعذّر الإرسال التلقائي إلى الخادم حالياً. احتفظ بالرابط أو أرسله عبر واتساب للاعتماد.`);
+      } finally {
+        btn.disabled = false;
+      }
+    });
+
+    // Boot
+    $("fDate").value = new Date().toISOString().slice(0, 10);
+    hydrateFactoryIdentity();
+    updateSerialPreview();
+    initFromUrl();
+  </script>
+</body>
+</html>

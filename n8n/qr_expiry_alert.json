@@ -1,0 +1,82 @@
+{
+  "name": "AMQ QR - 05 Daily Expiry Alert (09:00)",
+  "nodes": [
+    {
+      "parameters": {
+        "rule": {
+          "interval": [{ "field": "cronExpression", "expression": "0 9 * * *" }]
+        }
+      },
+      "id": "expiry-cron",
+      "name": "Daily 09:00",
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1.2,
+      "position": [220, 300]
+    },
+    {
+      "parameters": {
+        "operation": "executeQuery",
+        "query": "SELECT u.id, u.serial_number, u.certificate_no, u.item_name, u.warranty_expires, u.client_phone_e164, i.invoice_number, i.client_name\nFROM warranty_units u\nJOIN invoices i ON i.id = u.invoice_id\nWHERE u.status = 'ACTIVE'\n  AND u.expiry_notice_sent_at IS NULL\n  AND u.warranty_expires <= (CURRENT_DATE + INTERVAL '30 days')\nORDER BY u.warranty_expires ASC\nLIMIT 100;"
+      },
+      "id": "expiry-query",
+      "name": "Find Expiring (<=30 days)",
+      "type": "n8n-nodes-base.postgres",
+      "typeVersion": 2.5,
+      "position": [460, 300],
+      "credentials": {
+        "postgres": {
+          "id": "REPLACE_WITH_CREDENTIAL_ID",
+          "name": "almuqrin_postgres_n8n_qr_worker"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "={{ $env.EVOLUTION_API_BASE_URL + '/message/sendText/' + $env.EVOLUTION_API_INSTANCE }}",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            { "name": "apikey", "value": "={{ $env.EVOLUTION_API_KEY }}" },
+            { "name": "Content-Type", "value": "application/json" }
+          ]
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ { number: $env.ALMUQRIN_ADMIN_WHATSAPP, text: `تنبيه انتهاء ضمان خلال 30 يومًا\\nالعميل: ${$json.client_name}\\nالمنتج: ${$json.item_name}\\nالسيريال: ${$json.serial_number}\\nالفاتورة: ${$json.invoice_number}\\nينتهي في: ${$json.warranty_expires}` } }}"
+      },
+      "id": "expiry-whatsapp",
+      "name": "Notify Admin WhatsApp",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [700, 300]
+    },
+    {
+      "parameters": {
+        "operation": "executeQuery",
+        "query": "UPDATE warranty_units SET expiry_notice_sent_at = NOW() WHERE id = $1::uuid;",
+        "options": {
+          "queryReplacement": "={{ [$('Find Expiring (<=30 days)').item.json.id] }}"
+        }
+      },
+      "id": "expiry-mark",
+      "name": "Mark Notified",
+      "type": "n8n-nodes-base.postgres",
+      "typeVersion": 2.5,
+      "position": [940, 300],
+      "credentials": {
+        "postgres": {
+          "id": "REPLACE_WITH_CREDENTIAL_ID",
+          "name": "almuqrin_postgres_n8n_qr_worker"
+        }
+      }
+    }
+  ],
+  "connections": {
+    "Daily 09:00": { "main": [[{ "node": "Find Expiring (<=30 days)", "type": "main", "index": 0 }]] },
+    "Find Expiring (<=30 days)": { "main": [[{ "node": "Notify Admin WhatsApp", "type": "main", "index": 0 }]] },
+    "Notify Admin WhatsApp": { "main": [[{ "node": "Mark Notified", "type": "main", "index": 0 }]] }
+  },
+  "active": false,
+  "settings": { "executionOrder": "v1" }
+}
